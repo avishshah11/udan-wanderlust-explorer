@@ -186,7 +186,20 @@ export default async function DeskRequest({
   const otaInr = ota?.price != null ? (ota.currency === "INR" || !ota.currency ? ota.price : otaRate ? ota.price * otaRate.inrPerUnit : null) : null;
   const requested = (Array.isArray(r.requested_items) ? r.requested_items : []) as { type?: string; description?: string; city?: string; nights?: number }[];
   const local = localTimeIn(c.time_zone);
-  const defaultInclusions = r.inclusions ?? (r.destinations?.typical_inclusions ?? []).join("\n");
+  // No pre-written text in what the customer receives (owner, 8 Dec 2026): the
+  // Included box starts empty, or with what staff wrote for an earlier version
+  // of this quote. The destination's usual package items are only a hint, and
+  // only for packages (a flights-only quote went out listing "Hotel or villa").
+  const savedInclusions = r.inclusions ?? "";
+  const typical = r.request_type === "package" ? (r.destinations?.typical_inclusions ?? []) : [];
+  const inclusionsHint =
+    typical.length > 0
+      ? `For example: ${typical.join(", ")}`
+      : r.request_type === "flights"
+        ? "For example: Checked baggage 25 kg, Seat selection, Meals on board"
+        : r.request_type === "hotels"
+          ? "For example: Breakfast, Airport pick-up"
+          : "What the price includes, one item per line";
 
   return (
     <div className="space-y-5">
@@ -456,11 +469,11 @@ export default async function DeskRequest({
             </div>
             <div className="space-y-1">
               <Label htmlFor="inclusions">Included (one per line)</Label>
-              <Textarea id="inclusions" name="inclusions" rows={5} defaultValue={defaultInclusions} />
+              <Textarea id="inclusions" name="inclusions" rows={5} defaultValue={savedInclusions} placeholder={inclusionsHint} />
             </div>
             <div className="space-y-1">
               <Label htmlFor="exclusions">Not included</Label>
-              <Textarea id="exclusions" name="exclusions" rows={5} defaultValue={r.exclusions ?? ""} />
+              <Textarea id="exclusions" name="exclusions" rows={5} defaultValue={r.exclusions ?? ""} placeholder="For example: Flights, Visa fees, Lunch and dinner" />
             </div>
             <div className="md:col-span-2">
               <SubmitButton disabled={(lines ?? []).length === 0} pendingText="Sending…">
