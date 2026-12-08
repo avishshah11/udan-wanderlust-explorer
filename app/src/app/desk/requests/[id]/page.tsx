@@ -22,6 +22,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { SubmitButton } from "@/components/submit-button";
 import { Tip } from "@/components/tip";
 import { requireStaff } from "@/lib/auth";
+import { documentsSinceLastEmail } from "@/lib/documents";
 import { serverEnv } from "@/lib/env";
 import { ageText, defaultValidUntilInput, formatDateTime, localTimeIn } from "@/lib/format";
 import { loadRates } from "@/lib/fx";
@@ -31,7 +32,6 @@ import {
   cancelRequest,
   deleteLine,
   markPaymentReceived,
-  notifyDocuments,
   reopenQuote,
   requestPayment,
   sendMessage,
@@ -120,8 +120,9 @@ function DeskStepTip({ status }: { status: string }) {
       return (
         <Tip id="desk-step-documents" title="Step 5: book and send documents">
           <p>
-            Make the bookings, then upload vouchers and tickets under <a className="font-semibold underline" href="#documents">Documents</a> and press <strong>Email: documents ready</strong>. Ask for
-            the balance under Payments when it is due.
+            Make the bookings and upload vouchers and tickets under <a className="font-semibold underline" href="#documents">Documents</a>. Then write to the customer under{" "}
+            <a className="font-semibold underline" href="#messages">Messages</a>: your message lists the new documents, so they get one email. Ask for the balance under Payments
+            when it is due.
           </p>
         </Tip>
       );
@@ -153,7 +154,7 @@ export default async function DeskRequest({
     .maybeSingle();
   if (!r) notFound();
 
-  const [{ data: lines }, { data: payments }, { data: documents }, { data: activity }, { data: rules }, { data: messages }, rates] = await Promise.all([
+  const [{ data: lines }, { data: payments }, { data: documents }, { data: activity }, { data: rules }, { data: messages }, rates, newDocuments] = await Promise.all([
     supabase.from("quote_lines").select("*").eq("request_id", id).order("position").order("created_at"),
     supabase.from("payments").select("*").eq("request_id", id).order("requested_at"),
     supabase.from("documents").select("*").eq("request_id", id).order("uploaded_at"),
@@ -161,7 +162,9 @@ export default async function DeskRequest({
     supabase.from("markup_rules").select("destination_group, product_type, markup_pct").eq("active", true),
     supabase.from("request_messages").select("id, body, created_at, staff(name)").eq("request_id", id).order("created_at"),
     loadRates(supabase),
+    documentsSinceLastEmail(id),
   ]);
+  const newDocumentsText = newDocuments.map((d) => `${DOCUMENT_TYPE_LABELS[d.type]}: ${d.fileName}`).join(", ");
 
   const docUrls = new Map<string, string>();
   if (documents && documents.length > 0) {
@@ -183,7 +186,20 @@ export default async function DeskRequest({
   const otaInr = ota?.price != null ? (ota.currency === "INR" || !ota.currency ? ota.price : otaRate ? ota.price * otaRate.inrPerUnit : null) : null;
   const requested = (Array.isArray(r.requested_items) ? r.requested_items : []) as { type?: string; description?: string; city?: string; nights?: number }[];
   const local = localTimeIn(c.time_zone);
-  const defaultInclusions = r.inclusions ?? (r.destinations?.typical_inclusions ?? []).join("\n");
+  // No pre-written text in what the customer receives (owner, 8 Dec 2026): the
+  // Included box starts empty, or with what staff wrote for an earlier version
+  // of this quote. The destination's usual package items are only a hint, and
+  // only for packages (a flights-only quote went out listing "Hotel or villa").
+  const savedInclusions = r.inclusions ?? "";
+  const typical = r.request_type === "package" ? (r.destinations?.typical_inclusions ?? []) : [];
+  const inclusionsHint =
+    typical.length > 0
+      ? `For example: ${typical.join(", ")}`
+      : r.request_type === "flights"
+        ? "For example: Checked baggage 25 kg, Seat selection, Meals on board"
+        : r.request_type === "hotels"
+          ? "For example: Breakfast, Airport pick-up"
+          : "What the price includes, one item per line";
 
   return (
     <div className="space-y-5">
@@ -291,7 +307,7 @@ export default async function DeskRequest({
         </Panel>
       </div>
 
-      <Panel title="Messages to the customer">
+      <Panel id="messages" title="Messages to the customer">
         {(messages ?? []).length > 0 ? (
           <ul className="mb-4 space-y-2">
             {messages!.map((m) => (
@@ -323,6 +339,11 @@ export default async function DeskRequest({
               ? `Their replies go to ${serverEnv.emailReplyTo}.`
               : "Their replies go to the sending address until EMAIL_REPLY_TO is set."}
           </p>
+          {newDocuments.length > 0 && (
+            <p className="rounded-md bg-udan-lightGray p-2 text-sm">
+              This email will also list the new {newDocuments.length === 1 ? "document" : "documents"}: {newDocumentsText}.
+            </p>
+          )}
           <SubmitButton pendingText="Sending…">Send message</SubmitButton>
         </form>
       </Panel>
@@ -448,11 +469,11 @@ export default async function DeskRequest({
             </div>
             <div className="space-y-1">
               <Label htmlFor="inclusions">Included (one per line)</Label>
-              <Textarea id="inclusions" name="inclusions" rows={5} defaultValue={defaultInclusions} />
+              <Textarea id="inclusions" name="inclusions" rows={5} defaultValue={savedInclusions} placeholder={inclusionsHint} />
             </div>
             <div className="space-y-1">
               <Label htmlFor="exclusions">Not included</Label>
-              <Textarea id="exclusions" name="exclusions" rows={5} defaultValue={r.exclusions ?? ""} />
+              <Textarea id="exclusions" name="exclusions" rows={5} defaultValue={r.exclusions ?? ""} placeholder="For example: Flights, Visa fees, Lunch and dinner" />
             </div>
             <div className="md:col-span-2">
               <SubmitButton disabled={(lines ?? []).length === 0} pendingText="Sending…">
@@ -461,6 +482,11 @@ export default async function DeskRequest({
               <p className="mt-2 text-xs text-udan-gray">
                 Goes to the customer&apos;s account, their inbox and any alert channel they turned on. Customers never see net cost, markup or supplier refs.
               </p>
+              {newDocuments.length > 0 && (
+                <p className="mt-2 rounded-md bg-udan-lightGray p-2 text-sm">
+                  The quote email will also list the new {newDocuments.length === 1 ? "document" : "documents"}: {newDocumentsText}.
+                </p>
+              )}
             </div>
           </form>
         </Panel>
@@ -560,15 +586,10 @@ export default async function DeskRequest({
       <Panel
         id="documents"
         title="Documents"
-        aside={
-          (documents ?? []).some((d) => d.type !== "ota_screenshot") ? (
-            <form action={notifyDocuments}>
-              <input type="hidden" name="id" value={id} />
-              <SubmitButton size="sm" variant="outline">Email: documents ready</SubmitButton>
-            </form>
-          ) : null
-        }
       >
+        <p className="mb-3 text-sm text-udan-gray">
+          Uploading does not email the customer. New documents appear in their account straight away and are listed in your next message or quote email.
+        </p>
         {(documents ?? []).length > 0 ? (
           <ul className="mb-4 space-y-1 text-sm">
             {documents!.map((d) => (

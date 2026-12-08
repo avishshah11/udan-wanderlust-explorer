@@ -5,7 +5,6 @@ import { SIGN_IN_LINK_NOTE, escapeHtml, withNote } from "./layout";
 import { alertRecipients, notifyCustomer, sendEmail } from "./send";
 import {
   deskMessageEmail,
-  documentsReadyEmail,
   paymentDetailsEmail,
   paymentReceivedEmail,
   quoteAcceptedEmail,
@@ -37,7 +36,17 @@ const customerEmails = {
   paymentCard: paymentDetailsEmail({ name: "Asha", reference: "UDN-2611-K7QMX", kind: "balance", amount: "₹72,525", variant: "card_link", instructions: "", cardLink: "https://example.test/pay", quoteUrl: url }),
   advanceReceived: paymentReceivedEmail({ name: "Asha", reference: "UDN-2611-K7QMX", kind: "advance", amount: "₹30,000", quoteUrl: url }),
   balanceReceived: paymentReceivedEmail({ name: "Asha", reference: "UDN-2611-K7QMX", kind: "balance", amount: "₹72,525", quoteUrl: url }),
-  documentsReady: documentsReadyEmail({ name: "Asha", reference: "UDN-2611-K7QMX", documents: [{ type: "voucher", fileName: "hotel.pdf" }], quoteUrl: url }),
+  deskMessageWithDocuments: deskMessageEmail({
+    name: "Asha",
+    reference: "UDN-2611-K7QMX",
+    from: "Meera",
+    message: "Your hotel voucher and tickets are ready.",
+    quoteUrl: url,
+    documents: [
+      { type: "voucher", fileName: "hotel.pdf" },
+      { type: "ticket", fileName: "flight.pdf" },
+    ],
+  }),
   deskMessage: deskMessageEmail({ name: "Asha", reference: "UDN-2611-K7QMX", from: "Meera", message: "Would you like a sea-view room?\nIt is ₹2,000 more a night.", quoteUrl: url }),
 };
 
@@ -144,6 +153,37 @@ describe("deskMessageEmail", () => {
     expect(email.html).toContain("Line one &lt;b&gt;bold?&lt;/b&gt;<br>Line two");
     expect(email.text).toContain("Meera from Udan Tours and Travels has written to you about UDN-2611-K7QMX:");
     expect(email.text).toContain("Line one <b>bold?</b>\nLine two");
+  });
+});
+
+describe("documents ride along with the next email", () => {
+  it("a message lists the new documents, so the customer gets one email", () => {
+    const e = customerEmails.deskMessageWithDocuments;
+    expect(e.text).toContain("ADDED TO YOUR ACCOUNT");
+    expect(e.html).toContain("Added to your account");
+    expect(e.text).toContain("hotel.pdf");
+    expect(e.text).toContain("flight.pdf");
+    expect(e.html).toContain("flight.pdf");
+  });
+
+  it("a quote lists documents only when there are some", () => {
+    const base = {
+      name: "Asha",
+      reference: "UDN-2611-K7QMX",
+      tripSummary: "Dubai, 4 nights, 2 adults",
+      lines: [{ type: "hotel" as const, description: "Downtown, 4 nights", price: "₹60,000" }],
+      total,
+      validUntil: "2026-12-25T18:29:59Z",
+      inclusions: null,
+      exclusions: null,
+      quoteUrl: url,
+      revision: false,
+    };
+    expect(quoteReadyEmail(base).text).not.toContain("ADDED TO YOUR ACCOUNT");
+    const withDocs = quoteReadyEmail({ ...base, documents: [{ type: "itinerary", fileName: "dubai-plan.pdf" }] });
+    expect(withDocs.text).toContain("ADDED TO YOUR ACCOUNT");
+    expect(withDocs.text).toContain("dubai-plan.pdf");
+    expect(findTurnaroundLanguage(withDocs.text)).toEqual([]);
   });
 });
 
