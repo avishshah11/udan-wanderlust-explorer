@@ -1,0 +1,130 @@
+---
+// For people searching "tour packages from Vadodara" (and Ahmedabad): every
+// destination page in one place, with how trips from Vadodara work. Facts
+// checked on 1 Dec 2026 (non-stop routes from Ahmedabad, visa rules); keep
+// them in step with the destination pages. No prices, no timing promises.
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { PROMISE, SITE, experienceText, monthRange } from "../lib/site";
+
+const all = (await getCollection("destinations")).sort((a, b) => a.data.order - b.data.order);
+const india = all.filter((d) => d.data.domestic);
+const abroad = all.filter((d) => !d.data.domestic);
+const mobile = SITE.phones[0];
+
+const faqs: [string, string][] = [
+  [
+    "Where can I book tour packages in Vadodara?",
+    `Udan Tours and Travels in Sayajiganj, Vadodara, has planned holidays since 1997, for ${experienceText()}. Tell us where you want to go, your dates and who is travelling, and we send a free written quote. ${PROMISE.direct}`,
+  ],
+  [
+    "Which airport do international trips from Vadodara use?",
+    "Most international trips fly from Ahmedabad or Mumbai, depending on the route. Some routes are non-stop from Ahmedabad, including Dubai, Singapore, Hanoi in Vietnam and Colombo in Sri Lanka. Trips within India can start from Vadodara airport or by train. We plan the whole journey from your home.",
+  ],
+  [
+    "Do I need a passport for Kashmir, Kerala or the Char Dham Yatra?",
+    "No. Trips within India need no passport; carry a government photo ID. The Char Dham Yatra also needs the free Uttarakhand yatra registration, which we do for you.",
+  ],
+  [
+    "Which trips abroad are easiest on the visa?",
+    "Nepal needs no visa for Indians: carry your passport or voter ID card. Thailand is visa-free for up to 30 days. Vietnam and Sri Lanka need an online visa or travel authorisation before you fly, and Dubai and Singapore need a visa arranged in advance. We file them all with your booking.",
+  ],
+  [
+    "How do I get a price?",
+    `Ask for a free quote online, call or WhatsApp ${mobile.display}, or send us a price you have seen on another website. ${PROMISE.compare}`,
+  ],
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Tour packages from Vadodara",
+    itemListElement: all.map((d, i) => ({ "@type": "ListItem", position: i + 1, name: `${d.data.name} tour packages`, url: `${SITE.url}/destinations/${d.id}` })),
+  },
+];
+---
+
+<Base
+  title="Tour packages from Vadodara: India and abroad"
+  description="Tour packages from Vadodara and Ahmedabad: Kashmir, Kerala, Char Dham, Goa, Rajasthan, Dubai, Thailand, Singapore, Vietnam, Sri Lanka, Nepal and more. Free quotes from Udan, Sayajiganj, since 1997."
+  jsonLd={jsonLd}
+>
+  <section class="bg-udan-orange/5 py-12 md:py-16">
+    <div class="container mx-auto max-w-4xl px-4 md:px-6">
+      <p class="text-sm font-semibold uppercase tracking-wide text-udan-orange">Sayajiganj, Vadodara · Since 1997</p>
+      <h1 class="mt-2 text-3xl font-bold text-udan-charcoal md:text-5xl">Tour packages from Vadodara</h1>
+      <p class="mt-5 max-w-3xl text-lg text-udan-gray md:text-xl">
+        Holidays in India and abroad, planned by a Vadodara family business for {experienceText()}. Every trip starts from your home: we plan the train or the
+        flight from Vadodara, Ahmedabad or Mumbai, the hotels, the car and the sightseeing, and send you one written quote.
+      </p>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+        <a href="/quote" class="btn-primary px-8 py-3 text-lg">Get my free quote</a>
+        <a href={SITE.whatsapp} class="btn-outline px-8 py-3 text-lg">WhatsApp us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 md:py-16">
+    <div class="container mx-auto max-w-4xl px-4 md:px-6">
+      <h2 class="text-2xl font-bold text-udan-charcoal md:text-3xl">In India, no passport needed</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        {
+          india.map((d) => (
+            <li>
+              <a href={`/destinations/${d.id}`} class="block h-full rounded-xl bg-white p-5 shadow-sm ring-1 ring-black/5 hover:ring-udan-orange">
+                <p class="text-lg font-semibold text-udan-charcoal">{d.data.name} tour packages</p>
+                <p class="mt-1 text-sm text-udan-gray">Best months: {monthRange(d.data.bestMonths)}</p>
+                <p class="mt-2 text-udan-gray">{d.data.summary}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h2 class="mt-14 text-2xl font-bold text-udan-charcoal md:text-3xl">Abroad</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+        {
+          abroad.map((d) => (
+            <li>
+              <a href={`/destinations/${d.id}`} class="block h-full rounded-xl bg-white p-5 shadow-sm ring-1 ring-black/5 hover:ring-udan-orange">
+                <p class="text-lg font-semibold text-udan-charcoal">{d.data.name} tour packages</p>
+                <p class="mt-1 text-sm text-udan-gray">Best months: {monthRange(d.data.bestMonths)}</p>
+                <p class="mt-2 text-udan-gray">{d.data.summary}</p>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-4 text-udan-gray">
+        Somewhere else in mind? <a class="font-semibold text-udan-orange underline" href="/quote">Ask for a quote</a> for any destination.
+      </p>
+
+      <h2 class="mt-14 text-2xl font-bold text-udan-charcoal md:text-3xl">Questions travellers ask</h2>
+      <div class="mt-6 space-y-6">
+        {
+          faqs.map(([q, a]) => (
+            <div>
+              <h3 class="text-lg font-semibold text-udan-charcoal">{q}</h3>
+              <p class="mt-1 text-lg text-udan-gray">{a}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-14 rounded-2xl bg-udan-orange/5 p-6 md:p-8">
+        <h2 class="text-2xl font-bold text-udan-charcoal">Visit us, or tell us your trip</h2>
+        <p class="mt-2 text-lg text-udan-gray">{SITE.address.street}, {SITE.address.locality} {SITE.address.postalCode}. Call <a class="font-semibold text-udan-charcoal underline" href={`tel:${mobile.tel}`}>{mobile.display}</a>.</p>
+        <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+          <a href="/quote" class="btn-primary px-8 py-3 text-lg">Get my free quote</a>
+          <a href="/contact" class="btn-outline px-8 py-3 text-lg">Directions and hours</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

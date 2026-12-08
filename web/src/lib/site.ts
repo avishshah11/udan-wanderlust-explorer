@@ -3,6 +3,11 @@
 
 export const SITE = {
   name: "Udan Tours and Travels",
+  /**
+   * Other spellings people search for (Search Console, Dec 2026: "udaan
+   * travels", "udaan tours and travels", "udan travel"). ઉડાન means "flight".
+   */
+  alternateNames: ["Udaan Tours and Travels", "Udaan Travels", "Udan Travels", "Udan Tours & Travels", "ઉડાન ટૂર્સ એન્ડ ટ્રાવેલ્સ"],
   url: "https://udantravelsbdq.com",
   founded: 1997,
   foundedText: "Established 1997",
@@ -100,6 +105,7 @@ export function travelAgencyJsonLd() {
     "@type": "TravelAgency",
     "@id": `${SITE.url}/#agency`,
     name: SITE.name,
+    alternateName: SITE.alternateNames,
     url: SITE.url,
     logo: SITE.logo,
     image: SITE.ogImage,
