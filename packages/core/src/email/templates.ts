@@ -22,6 +22,26 @@ const priceText = (p: DisplayPrice) => (p.approxLabel ? `${p.inr} (${p.approxLab
 const dateText = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" });
 
+/** A document uploaded on the desk, as an email lists it. */
+export interface EmailDocument {
+  type: DocumentType;
+  fileName: string;
+}
+
+/**
+ * The documents added since the customer's last email. They ride along with
+ * the next email the desk sends (a message or a quote): attaching a document
+ * never sends an email of its own, so the customer gets one email, not two.
+ */
+const documentBlocks = (docs: readonly EmailDocument[] | undefined): Block[] =>
+  docs && docs.length > 0
+    ? [
+        heading("Added to your account"),
+        rows(docs.map((d): [string, string] => [DOCUMENT_TYPE_LABELS[d.type], d.fileName])),
+        para("Please check names and dates against your passports, and reply to this email if anything looks wrong."),
+      ]
+    : [];
+
 // ---------------------------------------------------------------------------
 // Customer emails
 // ---------------------------------------------------------------------------
@@ -65,6 +85,8 @@ export function quoteReadyEmail(input: {
   exclusions: string | null;
   quoteUrl: string;
   revision: boolean;
+  /** Documents added since the customer's last email (core documentBlocks). */
+  documents?: readonly EmailDocument[];
 }): RenderedEmail {
   const blocks: Block[] = [
     para(
@@ -82,6 +104,7 @@ export function quoteReadyEmail(input: {
   if (input.total.rateNote) blocks.push(para(input.total.rateNote));
   if (input.inclusions) blocks.push(heading("Included"), preformatted(input.inclusions));
   if (input.exclusions) blocks.push(heading("Not included"), preformatted(input.exclusions));
+  blocks.push(...documentBlocks(input.documents));
   blocks.push(
     para(`This price holds until ${dateText(input.validUntil)}. Supplier prices change, so after that date we re-check before confirming.`),
     button("Review and accept", input.quoteUrl),
@@ -169,20 +192,6 @@ export function paymentReceivedEmail(input: {
   );
 }
 
-export function documentsReadyEmail(input: {
-  name: string | null;
-  reference: string;
-  documents: readonly { type: DocumentType; fileName: string }[];
-  quoteUrl: string;
-}): RenderedEmail {
-  return renderEmail(`Your travel documents for ${input.reference}`, firstName(input.name), [
-    para("Your travel documents are ready in your Udan account:"),
-    rows(input.documents.map((d): [string, string] => [DOCUMENT_TYPE_LABELS[d.type], d.fileName])),
-    button("Download your documents", input.quoteUrl),
-    para("Please check names and dates against your passports, and reply to this email if anything looks wrong."),
-  ]);
-}
-
 /**
  * A message typed by a family member on the desk. The text is theirs, shown
  * as written (escaped); the customer answers by replying to the email.
@@ -193,10 +202,13 @@ export function deskMessageEmail(input: {
   from: string; // staff member's name
   message: string;
   quoteUrl: string;
+  /** Documents added since the customer's last email (core documentBlocks). */
+  documents?: readonly EmailDocument[];
 }): RenderedEmail {
   return renderEmail(`A message about your request ${input.reference}`, firstName(input.name), [
     para(`${input.from} from Udan Tours and Travels has written to you about ${input.reference}:`),
     preformatted(input.message),
+    ...documentBlocks(input.documents),
     button("Open your request", input.quoteUrl),
     para("Reply to this email to answer. Your request and this message are also in your Udan account."),
   ]);

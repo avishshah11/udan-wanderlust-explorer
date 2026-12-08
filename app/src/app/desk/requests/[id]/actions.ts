@@ -13,7 +13,6 @@ import {
   type PaymentMethod,
   deskMessageEmail,
   displayPrice,
-  documentsReadyEmail,
   formatInr,
   paymentDetailsEmail,
   paymentReceivedEmail,
@@ -27,6 +26,7 @@ import { after } from "next/server";
 import { requireStaff } from "@/lib/auth";
 import { endOfDayIst } from "@/lib/format";
 import { loadRates } from "@/lib/fx";
+import { documentsSinceLastEmail } from "@/lib/documents";
 import { notifyCustomerById, quotePath } from "@/lib/notify";
 import type { createClient } from "@/lib/supabase/server";
 
@@ -172,10 +172,11 @@ export async function sendQuote(fd: FormData) {
   });
   if (error) done(id, { error: error.message });
 
-  const [{ data: req }, { data: lines }, rates] = await Promise.all([
+  const [{ data: req }, { data: lines }, rates, documents] = await Promise.all([
     supabase.from("quote_requests").select("*, customers(id, name, display_currency)").eq("id", id).single(),
     supabase.from("quote_lines").select("type, description, sell_price, position").eq("request_id", id).order("position"),
     loadRates(supabase),
+    documentsSinceLastEmail(id),
   ]);
   if (req?.customers && req.total_sell_inr != null && req.valid_until) {
     const customer = req.customers;
@@ -192,6 +193,7 @@ export async function sendQuote(fd: FormData) {
         exclusions: req.exclusions,
         quoteUrl: accountUrl,
         revision: req.quote_version > 1,
+        documents,
       });
     after(() => notifyCustomerById(customer.id, id, "quote_ready", quotePath(req.reference), render));
   }
@@ -327,26 +329,7 @@ export async function uploadDocument(fd: FormData) {
     uploaded_by: user.id,
   });
   if (error) done(id, { error: error.message });
-  done(id, { notice: "Document uploaded. It is visible in the customer's account." });
-}
-
-export async function notifyDocuments(fd: FormData) {
-  const id = str(fd, "id");
-  const { supabase } = await requireStaff(`/desk/requests/${id}`);
-  const [{ data: req }, { data: docs }] = await Promise.all([
-    supabase.from("quote_requests").select("reference, customer_id, customers(name)").eq("id", id).single(),
-    supabase.from("documents").select("type, file_name").eq("request_id", id).neq("type", "ota_screenshot"),
-  ]);
-  if (!req || !docs || docs.length === 0) done(id, { error: "Upload at least one travel document first." });
-  const render = (accountUrl: string) =>
-      documentsReadyEmail({
-      name: req!.customers?.name ?? null,
-      reference: req!.reference,
-      documents: docs!.map((d) => ({ type: d.type, fileName: d.file_name })),
-      quoteUrl: accountUrl,
-    });
-  after(() => notifyCustomerById(req!.customer_id, id, "documents_ready", quotePath(req!.reference), render));
-  done(id, { notice: "Customer emailed that their documents are ready." });
+  done(id, { notice: "Document uploaded and visible in the customer's account. No email was sent: it will be listed in your next message or quote." });
 }
 
 /** A free-text message to the customer: kept on the request and emailed. */
@@ -360,6 +343,7 @@ export async function sendMessage(fd: FormData) {
   const { data: req } = await supabase.from("quote_requests").select("reference, customer_id, customers(name, email)").eq("id", id).single();
   if (!req) done(id, { error: "This request no longer exists." });
 
+  const documents = await documentsSinceLastEmail(id);
   const { error } = await supabase.from("request_messages").insert({ request_id: id, sent_by: user.id, body: message });
   if (error) done(id, { error: `The message was not sent: ${error.message}` });
 
@@ -370,7 +354,9 @@ export async function sendMessage(fd: FormData) {
       from: staff!.name,
       message,
       quoteUrl: accountUrl,
+      documents,
     });
   after(() => notifyCustomerById(req!.customer_id, id, "desk_message", quotePath(req!.reference), render));
-  done(id, { notice: `Message sent to ${req!.customers?.email ?? "the customer"}. It is also in their account.` });
+  const listed = documents.length > 0 ? ` It lists ${documents.length === 1 ? "the new document" : `the ${documents.length} new documents`}.` : "";
+  done(id, { notice: `Message sent to ${req!.customers?.email ?? "the customer"}.${listed} It is also in their account.` });
 }
