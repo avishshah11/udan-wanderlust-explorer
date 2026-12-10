@@ -1,0 +1,60 @@
+---
+// Travel guides: newest first. Blog + ItemList data for search engines.
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { longDate } from "../../lib/dates";
+import { SITE, experienceText } from "../../lib/site";
+
+const posts = (await getCollection("blog")).sort((a, b) => b.data.published.localeCompare(a.data.published));
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: "Udan travel guides",
+    url: `${SITE.url}/blog`,
+    publisher: { "@id": `${SITE.url}/#agency` },
+    blogPost: posts.map((p) => ({
+      "@type": "BlogPosting",
+      headline: p.data.title,
+      url: `${SITE.url}/blog/${p.id}`,
+      datePublished: p.data.published,
+      image: p.data.image,
+    })),
+  },
+];
+---
+
+<Base
+  title="Travel guides: visas, seasons and plans from Gujarat"
+  description="Travel guides from Udan Tours and Travels, Vadodara: visa rules for Indians, the best time to go, new flights from Ahmedabad, and day-by-day plans, checked before we publish."
+  jsonLd={jsonLd}
+>
+  <section class="py-12 md:py-16">
+    <div class="container mx-auto max-w-5xl px-4 md:px-6">
+      <h1 class="text-3xl font-bold text-udan-charcoal md:text-4xl">Travel guides</h1>
+      <p class="mt-4 max-w-3xl text-lg text-udan-gray">
+        What our family has learned in {experienceText()} of planning trips from Vadodara: visa rules for Indian passports, the best months to go, new flights from
+        Ahmedabad, and plans you can save. Every fact is checked before we publish; no prices, because yours depends on your dates.
+      </p>
+      <ul class="mt-10 grid gap-8 md:grid-cols-2">
+        {
+          posts.map((p) => (
+            <li class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/5">
+              <a href={`/blog/${p.id}`} class="block hover:opacity-95">
+                <img src={p.data.image} alt={p.data.imageAlt} class="h-44 w-full object-cover" width="1600" height="800" loading="lazy" />
+                <div class="p-5">
+                  <p class="text-sm text-udan-gray">{longDate(p.data.published)}</p>
+                  <h2 class="mt-1 text-xl font-bold text-udan-charcoal">{p.data.title}</h2>
+                  <p class="mt-2 text-udan-gray">{p.data.description}</p>
+                </div>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-10 text-udan-gray">
+        Planning a trip? <a class="font-semibold text-udan-orange underline" href="/quote">Get a free quote</a>.
+      </p>
+    </div>
+  </section>
+</Base>

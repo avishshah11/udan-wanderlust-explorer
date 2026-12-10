@@ -29,6 +29,7 @@ const structured = [travelAgencyJsonLd(), ...jsonLd];
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
+    <link rel="alternate" type="application/rss+xml" title="Udan travel guides" href="/rss.xml" />
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/jpeg" href="/images/udan-logo.jpg" />

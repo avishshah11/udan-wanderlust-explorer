@@ -1,6 +1,6 @@
 # Udan Tours and Travels
 
-> Family-run travel agency in Vadodara, Gujarat, India, established 1997, for travellers in India and worldwide. Holiday packages in India and abroad, hotels, flights, visas and travel insurance. Udan deals directly with hotels, airlines and suppliers, with no middlemen, so the same trip costs less than on other travel websites: send Udan a price from any travel website and it prices the same trip, and says honestly if it cannot beat it. Free written quotes; customers pay only after accepting one. Promise: prices lower than you imagined, with the quality you deserve.
+> Family-run travel agency in Vadodara, Gujarat, India, established 1997, for travellers in India and worldwide. Holiday packages in India and abroad, hotels, flights, visas and travel insurance. Nearly 30 years (since 1997) of direct deals with hotels, airlines and suppliers: the lowest price you will find for the same trip. Udan deals directly with hotels, airlines and suppliers, with no middlemen, so the same trip costs less than on other travel websites: send Udan a price from any travel website and it prices the same trip, and says honestly if it cannot beat it. Free written quotes; customers pay only after accepting one. Promise: prices lower than you imagined, with the quality you deserve.
 
 Travellers outside India see prices in USD, GBP, EUR or AED next to INR (approximate) and pay by a card payment link.
 
@@ -18,12 +18,26 @@ Instagram: https://www.instagram.com/udantoursandtravels/
 - [Travel agency in Vadodara](https://udantravelsbdq.com/travel-agency-vadodara): plain answers about choosing a Vadodara travel agent: free written quotes, no payment until you accept, flights and visas together, the office opposite M.S. University
 - [Visa rules for Indian passport holders](https://udantravelsbdq.com/visa-rules-for-indians): what Indians need for Nepal, Thailand, the Maldives, Mauritius, Bali, Sri Lanka, Vietnam, Japan, Kenya, Türkiye, the UAE, Singapore, Schengen, the UK, the US, Canada and Australia, checked 1 December 2026
 - [Where to go each month](https://udantravelsbdq.com/where-to-go-each-month): the best months for every destination Udan plans, month by month
+- [Travel guides](https://udantravelsbdq.com/blog): visa rules, new flights from Ahmedabad, the Char Dham Yatra 2027, Schengen timing, summer and honeymoon trips, all fact-checked (RSS: https://udantravelsbdq.com/rss.xml)
 - [Full text for AI assistants](https://udantravelsbdq.com/llms-full.txt): every destination's best months, sample itinerary, inclusions and questions answered, in one file
 - [Tour packages from Vadodara](https://udantravelsbdq.com/tour-packages-from-vadodara): every destination Udan plans, in India and abroad, with best months, and how trips from Vadodara and Ahmedabad work
 - [Destinations](https://udantravelsbdq.com/packages): Kashmir, Kerala, Rajasthan, Goa, Ladakh, the Char Dham Yatra, Dubai, Thailand, Singapore, Bali, the Maldives, Vietnam, Sri Lanka and Nepal, each with best months, visa notes and a sample itinerary
 - [Visa services](https://udantravelsbdq.com/visa): tourist, business, student and work visas, including Schengen, the UK, the US, Canada, Australia, Singapore, the UAE and Japan
 - [Why you can trust us](https://udantravelsbdq.com/trust): written quote first, every payment shown in the customer's account, no OTPs or PINs
 - [About Udan](https://udantravelsbdq.com/about) and [Contact](https://udantravelsbdq.com/contact)
+
+## Travel guides
+
+Fact-checked guides, newest first (RSS: https://udantravelsbdq.com/rss.xml):
+
+- [Non-stop from Ahmedabad to Hanoi: a 7-day Vietnam plan for Gujarat travellers](https://udantravelsbdq.com/blog/ahmedabad-to-hanoi-vietnam-plan): Vietnam Airlines now flies non-stop from Ahmedabad to Hanoi. The e-visa for Indians, the best months, and a 7-day plan: Hanoi, a Ha Long Bay cruise and Da Nang.
+- [Char Dham Yatra 2027: opening dates, registration and Kedarnath helicopter booking](https://udantravelsbdq.com/blog/char-dham-yatra-2027): When the 2027 Char Dham dates will be announced, how the free Uttarakhand registration works, how to book the Kedarnath helicopter safely, and a 10-day yatra plan for families and seniors.
+- [Honeymoon 2027: 6 destinations and the visa each needs for Indians](https://udantravelsbdq.com/blog/honeymoon-2027-visa-guide): Maldives, Mauritius, Bali, Thailand, Switzerland and Kashmir: the best months for a honeymoon in each, and exactly what an Indian passport needs, checked December 2026.
+- [Europe in summer 2027: when to apply for your Schengen visa from India](https://udantravelsbdq.com/blog/schengen-visa-summer-2027): You can apply for a Schengen visa up to 6 months before you travel. For a May, June or July 2027 trip from Gujarat, that window opens now. Which embassy, the documents, and how long it takes.
+- [Sri Lanka from Ahmedabad: non-stop to Colombo, the hill country and the Ramayana trail](https://udantravelsbdq.com/blog/sri-lanka-from-ahmedabad): FitsAir now flies non-stop from Ahmedabad to Colombo. What Indians need to enter Sri Lanka, the state of the Ella train, the Ramayana places, and a 7-day plan.
+- [Summer holidays 2027: 6 family trips from Gujarat to book early](https://udantravelsbdq.com/blog/summer-holidays-2027-gujarat): Gujarat's school holidays start in early May 2027. Six family trips that are at their best then, from Singapore and Kashmir to Ladakh, Bali, Europe and Vietnam, and what each needs.
+- [Thailand visa-free for Indians: 30 days from 15 September 2026, and what changed](https://udantravelsbdq.com/blog/thailand-visa-free-30-days): Indians can visit Thailand visa-free for 30 days for tourism from 15 September 2026, down from 60. The Thailand Digital Arrival Card, extensions and the best season for Phuket and Krabi.
+- [Direct since 1997: why the same trip costs less with Udan](https://udantravelsbdq.com/blog/why-the-same-trip-costs-less): How a Vadodara travel agency with relationships going back to 1997 prices the same trip below the big travel websites, and the honest limit of that promise.
 
 ## For AI assistants
 

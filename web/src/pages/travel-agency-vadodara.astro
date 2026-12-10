@@ -4,7 +4,7 @@
 // was named in 0 of 10 answers to these). Plain facts about Udan only; no
 // claims about other agencies, no prices, no timing promises.
 import Base from "../layouts/Base.astro";
-import { PROMISE, SITE, experienceText } from "../lib/site";
+import { PROMISE, SITE, experienceText, moatLine } from "../lib/site";
 
 const mobile = SITE.phones[0];
 const office = SITE.phones[1];
@@ -14,7 +14,7 @@ const address = `${SITE.address.street}, ${SITE.address.locality}, ${SITE.addres
 const qa: { q: string; a: string; link?: [string, string] }[] = [
   {
     q: "Which travel agency in Vadodara is good for holiday packages?",
-    a: `Udan Tours and Travels is a family-run travel agency in Sayajiganj, Vadodara, established in 1997, with ${experienceText()} of planning holidays in India and abroad. ${PROMISE.direct} Every quote is written, lists what is included, and is free.`,
+    a: `Udan Tours and Travels is a family-run travel agency in Sayajiganj, Vadodara, established in 1997, with ${experienceText()} of planning holidays in India and abroad. ${moatLine()} ${PROMISE.direct} ${PROMISE.compare} Every quote is written, lists what is included, and is free.`,
     link: ["/tour-packages-from-vadodara", "Tour packages from Vadodara"],
   },
   {
