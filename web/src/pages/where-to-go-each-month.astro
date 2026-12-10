@@ -1,0 +1,82 @@
+---
+// "Where should we travel in January?" and the other eleven months: built
+// from each destination page's best months, so it stays in step with them.
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const all = (await getCollection("destinations")).sort((a, b) => a.data.order - b.data.order);
+const byMonth = MONTHS.map((name, i) => {
+  const picks = all.filter((d) => d.data.bestMonths.includes(i + 1));
+  return { name, india: picks.filter((d) => d.data.domestic), abroad: picks.filter((d) => !d.data.domestic) };
+});
+const list = (xs: typeof all) => xs.map((d) => d.data.name).join(", ");
+
+const faqs = byMonth.map((m) => {
+  const parts = [m.india.length ? `in India, ${list(m.india)}` : "", m.abroad.length ? `abroad, ${list(m.abroad)}` : ""].filter(Boolean);
+  return [
+    `Where should we travel in ${m.name} from India?`,
+    parts.length ? `In ${m.name}, these trips are at their best: ${parts.join("; ")}. Udan in Vadodara plans and prices any of them for your dates.` : `Tell Udan your dates and we suggest where the weather suits you.`,
+  ] as [string, string];
+});
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  },
+];
+---
+
+<Base
+  title="Where to go each month: a year of holidays from India"
+  description="Where to travel in each month from India: the best months for Kashmir, Kerala, Rajasthan, Goa, Ladakh, the Char Dham Yatra, Dubai, Thailand, Singapore, Bali, the Maldives, Vietnam, Sri Lanka and Nepal."
+  jsonLd={jsonLd}
+>
+  <section class="py-12 md:py-16">
+    <div class="container mx-auto max-w-4xl px-4 md:px-6">
+      <h1 class="text-3xl font-bold text-udan-charcoal md:text-4xl">Where to go each month</h1>
+      <p class="mt-4 text-lg text-udan-gray">
+        The trips our travellers ask about, by the months they are at their best. Each one links to a day-by-day plan; tell us your dates and we price it.
+      </p>
+      <nav class="mt-6 flex flex-wrap gap-2" aria-label="Months">
+        {byMonth.map((m) => <a class="rounded-full bg-udan-lightGray px-3 py-1 text-sm font-medium text-udan-charcoal hover:bg-udan-orange/10" href={`#${m.name.toLowerCase()}`}>{m.name}</a>)}
+      </nav>
+
+      <div class="mt-10 space-y-10">
+        {
+          byMonth.map((m) => (
+            <section id={m.name.toLowerCase()} class="scroll-mt-6">
+              <h2 class="text-2xl font-bold text-udan-charcoal">Where to go in {m.name}</h2>
+              <div class="mt-4 grid gap-6 sm:grid-cols-2">
+                <div>
+                  <h3 class="font-semibold text-udan-charcoal">In India</h3>
+                  {m.india.length ? (
+                    <ul class="mt-2 space-y-1">{m.india.map((d) => <li><a class="text-udan-orange underline" href={`/destinations/${d.id}`}>{d.data.name}</a></li>)}</ul>
+                  ) : (
+                    <p class="mt-2 text-udan-gray">Ask us: we plan trips across India all year.</p>
+                  )}
+                </div>
+                <div>
+                  <h3 class="font-semibold text-udan-charcoal">Abroad</h3>
+                  {m.abroad.length ? (
+                    <ul class="mt-2 space-y-1">{m.abroad.map((d) => <li><a class="text-udan-orange underline" href={`/destinations/${d.id}`}>{d.data.name}</a></li>)}</ul>
+                  ) : (
+                    <p class="mt-2 text-udan-gray">Ask us for ideas for your dates.</p>
+                  )}
+                </div>
+              </div>
+            </section>
+          ))
+        }
+      </div>
+
+      <div class="mt-14 rounded-2xl bg-udan-orange/5 p-6 md:p-8">
+        <h2 class="text-2xl font-bold text-udan-charcoal">Know your month? Tell us your trip</h2>
+        <p class="mt-2 text-lg text-udan-gray">Where, when and who is travelling, and we send a free written quote.</p>
+        <a href="/quote" class="btn-primary mt-5 inline-block px-8 py-3 text-lg">Get my free quote</a>
+      </div>
+    </div>
+  </section>
+</Base>

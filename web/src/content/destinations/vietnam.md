@@ -22,6 +22,16 @@ itinerary:
     plan: Da Nang. The Golden Bridge at Ba Na Hills, the beaches, and a day in Hoi An's ancient town.
   - days: Day 7
     plan: Home.
+checked: "2026-12-01"
+faqs:
+  - q: "Do Indians need a visa for Vietnam?"
+    a: "Yes, an e-visa, valid for up to 90 days with single or multiple entry. Apply only on the official site, evisa.gov.vn, or let us file it."
+  - q: "Is there a direct flight from Ahmedabad to Vietnam?"
+    a: "Yes. Vietnam Airlines started non-stop flights from Ahmedabad to Hanoi in November 2026, four times a week."
+  - q: "What is the best time to visit Vietnam?"
+    a: "The north, around Hanoi and Ha Long Bay, is cool and dry from about October to April; central Vietnam, around Da Nang and Hoi An, is best from about February to August. February to April suits a trip that covers both."
+  - q: "How many islands are in Ha Long Bay?"
+    a: "Ha Long Bay and neighbouring Cat Ba together count 1,133 islands and islets, and they are a UNESCO World Heritage Site."
 ---
 
 Vietnam became much easier for us in November 2026, when Vietnam Airlines started flying non-stop from Ahmedabad to Hanoi.

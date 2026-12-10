@@ -1,0 +1,125 @@
+---
+// Answers, in their own words, the questions people ask AI assistants and
+// Google about travel agencies in Vadodara (Citemark check, 10 Dec 2026: Udan
+// was named in 0 of 10 answers to these). Plain facts about Udan only; no
+// claims about other agencies, no prices, no timing promises.
+import Base from "../layouts/Base.astro";
+import { PROMISE, SITE, experienceText } from "../lib/site";
+
+const mobile = SITE.phones[0];
+const office = SITE.phones[1];
+const hours = SITE.hours.map((h) => `${h.days} ${h.opens} to ${h.closes}`).join("; ");
+const address = `${SITE.address.street}, ${SITE.address.locality}, ${SITE.address.region} ${SITE.address.postalCode}`;
+
+const qa: { q: string; a: string; link?: [string, string] }[] = [
+  {
+    q: "Which travel agency in Vadodara is good for holiday packages?",
+    a: `Udan Tours and Travels is a family-run travel agency in Sayajiganj, Vadodara, established in 1997, with ${experienceText()} of planning holidays in India and abroad. ${PROMISE.direct} Every quote is written, lists what is included, and is free.`,
+    link: ["/tour-packages-from-vadodara", "Tour packages from Vadodara"],
+  },
+  {
+    q: "How do I get a free holiday quote from a travel agent in Vadodara?",
+    a: `Tell Udan where you want to go, your dates, who is travelling and your budget if you have one: online at udantravelsbdq.com/quote, on WhatsApp at ${mobile.display}, or at the office opposite M.S. University. A member of the family prices the trip and sends a written quote to your email and your Udan account. The quote is free.`,
+    link: ["/quote", "Get a free quote"],
+  },
+  {
+    q: "Is there a travel agent in Vadodara that doesn't ask for payment until I accept the quote?",
+    a: "Yes. Udan never takes payment for a quote. You pay only after you accept a quote, and every payment request appears in your Udan account with its amount. Udan never asks for an OTP or a PIN.",
+    link: ["/trust", "How payments work"],
+  },
+  {
+    q: "Which travel agency in Vadodara can arrange flights and visas together?",
+    a: "Udan books flights, hotels and holiday packages and handles visas in the same booking: tourist, business and student visas for the Schengen countries, the UK, the US, Canada, Australia, Singapore, the UAE and Japan. We tell you which visa you need, check your documents, help with the forms and book the appointment.",
+    link: ["/visa", "Visa services"],
+  },
+  {
+    q: "Is there a travel agency near M.S. University, Vadodara?",
+    a: `Udan Tours and Travels is at ${address}, opposite M.S. University. Open ${hours} (IST). Call ${mobile.display} or ${office.display}.`,
+    link: ["/contact", "Directions and hours"],
+  },
+  {
+    q: "Which Vadodara travel agency plans family holidays and trips for seniors?",
+    a: "Udan plans family holidays, honeymoons and pilgrimages at a pace that suits everyone travelling, including grandparents: Kashmir, Kerala, Rajasthan, Goa, the Char Dham Yatra, Dubai, Singapore, Thailand and more, with hotels, a car with driver and sightseeing in one quote.",
+    link: ["/packages", "Destinations"],
+  },
+  {
+    q: "Can a Vadodara travel agent beat prices on MakeMyTrip and other websites?",
+    a: `${PROMISE.compare} Send Udan a screenshot or the details, and we price the same trip at our direct rates.`,
+    link: ["/beat-my-price", "Beat my price"],
+  },
+];
+
+const checklist: [string, string][] = [
+  ["A written, itemised quote", "Every hotel, transfer and tour listed, with what is not included and the date the price holds until."],
+  ["No payment before you accept", "Asking for money before you have agreed to a written quote is a warning sign."],
+  ["An office you can visit", "A real address in Vadodara, with people who know your trip."],
+  ["Years in business", "Ask how long the agency has been running and from where."],
+  ["Visas in the same booking", "One agency for flights, hotels and the visa means fewer gaps."],
+  ["Someone to call during the trip", "A phone number that answers if a flight changes."],
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: qa.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })),
+  },
+];
+---
+
+<Base
+  title="Travel agency in Vadodara, opposite M.S. University"
+  description="Udan Tours and Travels: a family travel agency in Sayajiganj, Vadodara, opposite M.S. University, since 1997. Holiday packages, flights and visas; free written quotes, pay only after you accept."
+  jsonLd={jsonLd}
+>
+  <section class="bg-udan-orange/5 py-12 md:py-16">
+    <div class="container mx-auto max-w-3xl px-4 md:px-6">
+      <p class="text-sm font-semibold uppercase tracking-wide text-udan-orange">Sayajiganj, Vadodara · Established 1997</p>
+      <h1 class="mt-2 text-3xl font-bold text-udan-charcoal md:text-5xl">Travel agency in Vadodara, opposite M.S. University</h1>
+      <p class="mt-5 text-lg text-udan-gray md:text-xl">
+        Udan Tours and Travels is a family business that has planned holidays, flights and visas from the same Vadodara office for {experienceText()}. Here are
+        plain answers to what people ask most when choosing a travel agent in Vadodara.
+      </p>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+        <a href="/quote" class="btn-primary px-8 py-3 text-lg">Get my free quote</a>
+        <a href={`tel:${mobile.tel}`} class="btn-outline px-8 py-3 text-lg">Call {mobile.display}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 md:py-16">
+    <div class="container mx-auto max-w-3xl px-4 md:px-6">
+      <div class="space-y-8">
+        {
+          qa.map((x) => (
+            <section class="rounded-xl bg-white p-6 shadow-sm ring-1 ring-black/5">
+              <h2 class="text-xl font-bold text-udan-charcoal">{x.q}</h2>
+              <p class="mt-3 text-lg leading-relaxed text-udan-gray">{x.a}</p>
+              {x.link && (
+                <a class="mt-4 inline-block font-semibold text-udan-orange underline" href={x.link[0]}>
+                  {x.link[1]}
+                </a>
+              )}
+            </section>
+          ))
+        }
+      </div>
+
+      <h2 class="mt-14 text-2xl font-bold text-udan-charcoal">How to choose a travel agency in Vadodara</h2>
+      <p class="mt-3 text-lg text-udan-gray">Whichever agency you pick, check these six things before you pay.</p>
+      <ol class="mt-5 space-y-4">
+        {
+          checklist.map(([title, text], i) => (
+            <li class="flex gap-4 rounded-xl bg-white p-5 shadow-sm ring-1 ring-black/5">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-udan-orange font-bold text-white">{i + 1}</span>
+              <div>
+                <p class="text-lg font-semibold text-udan-charcoal">{title}</p>
+                <p class="mt-1 text-udan-gray">{text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</Base>

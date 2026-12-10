@@ -24,6 +24,16 @@ itinerary:
     plan: Singapore Oceanarium on Sentosa, or a shopping day.
   - days: Day 5
     plan: The Jewel waterfall at Changi Airport, and the flight home.
+checked: "2026-12-01"
+faqs:
+  - q: "Do Indians need a visa for Singapore?"
+    a: "Yes. Indians need a Singapore e-visa, filed through an authorised agent; there is no visa on arrival. We file it with your booking."
+  - q: "Is there a direct flight from Ahmedabad to Singapore?"
+    a: "Yes, Singapore Airlines flies non-stop from Ahmedabad."
+  - q: "Is Singapore good for a holiday with kids?"
+    a: "Yes. Universal Studios Singapore (with Minion Land, opened in February 2025), the Night Safari, Gardens by the Bay and the Singapore Oceanarium make it one of the easiest family holidays."
+  - q: "When should we book Singapore for the summer holidays?"
+    a: "As early as you can. Gujarat's school holidays start in early May, and May and June are busy, so the best hotels fill first."
 ---
 
 Singapore works for every age, which is why it tops our summer holiday list. Singapore Airlines flies non-stop from Ahmedabad.

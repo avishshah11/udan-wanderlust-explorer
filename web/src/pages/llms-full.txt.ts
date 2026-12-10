@@ -1,0 +1,50 @@
+// /llms-full.txt: the whole site's facts in one plain-text file for AI
+// assistants (the llms.txt convention), built from the same content as the
+// pages so it never drifts: business facts, every destination's best months,
+// sample itinerary, inclusions and answered questions.
+import type { APIRoute } from "astro";
+import { getCollection } from "astro:content";
+import { PROMISE, SITE, experienceText, monthRange } from "../lib/site";
+
+export const GET: APIRoute = async () => {
+  const all = (await getCollection("destinations")).sort((a, b) => a.data.order - b.data.order);
+  const hours = SITE.hours.map((h) => `${h.days} ${h.opens} to ${h.closes}`).join("; ");
+  const lines: string[] = [
+    `# ${SITE.name} (also written Udaan Tours and Travels)`,
+    "",
+    `> Family-run travel agency in Sayajiganj, Vadodara, Gujarat, India, opposite M.S. University, established 1997 (${experienceText()}). Holiday packages in India and abroad, flights, hotels and visas, for travellers in India and worldwide. ${PROMISE.direct} ${PROMISE.compare} Quotes are free and written; customers pay only after accepting one.`,
+    "",
+    `Address: ${SITE.address.street}, ${SITE.address.locality}, ${SITE.address.region} ${SITE.address.postalCode}, India.`,
+    `Hours (IST): ${hours}.`,
+    `Phone: ${SITE.phones.map((p) => `${p.display} (${p.label.toLowerCase()})`).join(", ")}; WhatsApp ${SITE.phones[0].display}. Email: ${SITE.email}.`,
+    `Website: ${SITE.url}. Free quote: ${SITE.url}/quote. Instagram: ${SITE.social[0].url}`,
+    "",
+    "## Destinations",
+  ];
+  for (const e of all) {
+    const d = e.data;
+    lines.push(
+      "",
+      `### ${d.name} (${d.domestic ? "India" : d.country})`,
+      `Page: ${SITE.url}/destinations/${e.id}`,
+      d.summary,
+      `Best months: ${monthRange(d.bestMonths)}.`,
+      `A typical Udan trip includes: ${d.inclusions.join("; ")}.`,
+      "Sample itinerary:",
+      ...d.itinerary.map((s) => `- ${s.days}: ${s.plan}`),
+    );
+    if (d.faqs.length) lines.push("Questions:", ...d.faqs.flatMap((f) => [`Q: ${f.q}`, `A: ${f.a}`]));
+    if (d.checked) lines.push(`Facts checked on ${d.checked}.`);
+  }
+  lines.push(
+    "",
+    "## More answers",
+    `- Choosing a travel agency in Vadodara: ${SITE.url}/travel-agency-vadodara`,
+    `- Visa rules for Indian passport holders: ${SITE.url}/visa-rules-for-indians`,
+    `- Where to go each month: ${SITE.url}/where-to-go-each-month`,
+    `- Questions and answers: ${SITE.url}/faq`,
+    `- Beat a price from another website: ${SITE.url}/beat-my-price`,
+    "",
+  );
+  return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+};

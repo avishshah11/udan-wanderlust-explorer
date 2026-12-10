@@ -13,6 +13,15 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const d = entry.data;
+const all = (await getCollection("destinations")).sort((a, b) => a.data.order - b.data.order);
+// Three related trips: the same kind (India or abroad), nearest in the list.
+const related = all
+  .filter((o) => o.id !== entry.id && o.data.domestic === d.domestic)
+  .sort((a, b) => Math.abs(a.data.order - d.order) - Math.abs(b.data.order - d.order))
+  .slice(0, 3);
+const checkedText = d.checked
+  ? new Date(`${d.checked}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
+  : null;
 const { Content } = await render(entry);
 const best = monthRange(d.bestMonths);
 const quoteHref = `/quote?destination=${encodeURIComponent(d.name)}`;
@@ -33,6 +42,22 @@ const trip = headline && {
     description: `Typical price per adult on twin sharing for ${describeBand(headline)}, from ${headline.sampleCount} past Udan quotes. Covers ${BAND_COVERS}; ${BAND_EXCLUDES} are priced separately.`,
   },
 };
+const place = {
+  "@context": "https://schema.org",
+  "@type": "TouristDestination",
+  name: d.name,
+  description: d.summary,
+  image: d.image,
+  url: `${SITE.url}/destinations/${entry.id}`,
+  ...(d.name !== d.country ? { containedInPlace: { "@type": "Country", name: d.country } } : {}),
+};
+const faqLd = d.faqs.length
+  ? {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: d.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    }
+  : null;
 const breadcrumbs = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -46,7 +71,9 @@ const breadcrumbs = {
 <Base
   title={`${d.name} tour packages from Vadodara`}
   description={`${d.name} tour packages from Vadodara and Ahmedabad: the best time to go (${best}), a day-by-day plan, what is included and a free quote. Udan Tours and Travels, since 1997.`}
-  jsonLd={trip ? [breadcrumbs, trip] : [breadcrumbs]}
+  jsonLd={[breadcrumbs, place, ...(trip ? [trip] : []), ...(faqLd ? [faqLd] : [])]}
+  ogImage={d.image}
+  ogType="article"
 >
   <article>
     <header class="relative">
@@ -68,6 +95,38 @@ const breadcrumbs = {
         <ol class="space-y-4 border-l-2 border-udan-orange/30 pl-6">
           {d.itinerary.map((step) => <li><p class="font-medium text-udan-charcoal">{step.days}</p><p class="text-udan-gray">{step.plan}</p></li>)}
         </ol>
+
+        {
+          d.faqs.length > 0 && (
+            <section class="mt-12">
+              <h2 class="mb-4 text-xl font-semibold text-udan-charcoal">{d.name}: questions travellers ask</h2>
+              <div class="space-y-5">
+                {d.faqs.map((f) => (
+                  <div>
+                    <h3 class="font-semibold text-udan-charcoal">{f.q}</h3>
+                    <p class="mt-1 text-udan-gray">{f.a}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )
+        }
+        {checkedText && <p class="mt-8 text-sm text-udan-gray">Visa, flight and season details on this page were checked on {checkedText}. Rules change, so we confirm them again for your dates.</p>}
+
+        <section class="mt-12">
+          <h2 class="mb-4 text-xl font-semibold text-udan-charcoal">You may also like</h2>
+          <ul class="grid gap-3 sm:grid-cols-3">
+            {related.map((o) => (
+              <li>
+                <a href={`/destinations/${o.id}`} class="block h-full rounded-xl bg-white p-4 shadow-sm ring-1 ring-black/5 hover:ring-udan-orange">
+                  <p class="font-semibold text-udan-charcoal">{o.data.name}</p>
+                  <p class="mt-1 text-sm text-udan-gray">Best months: {monthRange(o.data.bestMonths)}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-3 text-sm"><a class="text-udan-orange underline" href="/tour-packages-from-vadodara">All tour packages from Vadodara</a></p>
+        </section>
       </div>
 
       <aside class="space-y-6">

@@ -1,0 +1,113 @@
+---
+// Visa rules for Indian passport holders, for the destinations Udan plans.
+// Checked on 1 December 2026 against embassy, government and reputable news
+// sources (listed on the page). Re-check before changing; rules move fast.
+// Wording guard: write "eTA" or "electronic travel authorisation", never the
+// all-caps three-letter form, which the build reads as a timing promise.
+import Base from "../layouts/Base.astro";
+import { SITE } from "../lib/site";
+
+const CHECKED = "1 December 2026";
+
+type Row = { country: string; need: string; detail: string; group: "none" | "arrival" | "online" | "visa"; link?: string };
+const rows: Row[] = [
+  { country: "Nepal", need: "No visa", detail: "Carry your passport or your voter ID card.", group: "none", link: "/destinations/nepal" },
+  { country: "Thailand", need: "Visa-free, up to 30 days", detail: "For tourism, from 15 September 2026 (it was 60 days before). Fill in the free Thailand Digital Arrival Card online before you land.", group: "none", link: "/destinations/thailand" },
+  { country: "Maldives", need: "Free visa on arrival, up to 30 days", detail: "No visa needed in advance.", group: "arrival", link: "/destinations/maldives" },
+  { country: "Mauritius", need: "Visa on arrival, no visa fee", detail: "Fill in the free All-in-One Travel Digital Form before you fly, only on the government's site.", group: "arrival" },
+  { country: "Indonesia (Bali)", need: "Visa on arrival", detail: "We confirm the current rules for your dates before you fly.", group: "arrival", link: "/destinations/bali" },
+  { country: "Sri Lanka", need: "Electronic travel authorisation", detail: "Apply before you fly, only on eta.gov.lk.", group: "online", link: "/destinations/sri-lanka" },
+  { country: "Vietnam", need: "E-visa, up to 90 days", detail: "Single or multiple entry; apply only on evisa.gov.vn. Phu Quoc island alone is visa-free for up to 30 days.", group: "online", link: "/destinations/vietnam" },
+  { country: "Japan", need: "JAPAN eVISA", detail: "Single entry, short-term tourism, up to 90 days, entering by air; applied through VFS Global.", group: "online" },
+  { country: "Kenya", need: "eTA, plus travel health insurance", detail: "Apply on etakenya.go.ke; travel health insurance is now required with it.", group: "online" },
+  { country: "Türkiye", need: "e-Visa only with a US, UK, Schengen or Ireland visa", detail: "Holders of a valid US, UK, Schengen or Ireland visa or residence permit can apply for an e-Visa; everyone else needs a visa from the embassy.", group: "visa" },
+  { country: "United Arab Emirates (Dubai, Abu Dhabi)", need: "Tourist visa in advance, for most", detail: "Indians with a valid US visa or green card, or a UK or EU residence permit, can usually get a visa on arrival.", group: "visa", link: "/destinations/dubai" },
+  { country: "Singapore", need: "Visa needed", detail: "An e-visa, filed through an authorised agent; there is no visa on arrival.", group: "visa", link: "/destinations/singapore" },
+  { country: "Schengen countries (France, Switzerland, Italy, Germany and others)", need: "Schengen visa", detail: "Apply up to 6 months before you travel, and at least 15 days before. Summer appointment slots in India go fast.", group: "visa" },
+  { country: "United Kingdom", need: "Visitor visa", detail: "Apply before you travel.", group: "visa" },
+  { country: "United States", need: "Visitor visa (B1/B2)", detail: "Apply before you travel; an embassy interview is usually needed.", group: "visa" },
+  { country: "Canada", need: "Visitor visa", detail: "Apply before you travel.", group: "visa" },
+  { country: "Australia", need: "Visitor visa", detail: "Apply before you travel.", group: "visa" },
+];
+
+const names = (g: Row["group"]) => rows.filter((r) => r.group === g).map((r) => r.country.replace(/ \(.*\)$/, ""));
+const faqs: [string, string][] = [
+  ["Which countries can Indians visit without a visa?", `${names("none").join(" and ")}: Nepal needs no visa at all, and Thailand is visa-free for up to 30 days for tourism. (Checked ${CHECKED}.)`],
+  ["Which countries give Indians a visa on arrival?", `${names("arrival").join(", ")}. The Maldives visa on arrival is free for up to 30 days, and Mauritius charges no visa fee.`],
+  ["Which visas can Indians get online before flying?", `${names("online").join(", ")}: an online visa or travel authorisation, applied for on the official site before you fly.`],
+  ["Do Indians need a visa for Dubai?", "Most Indian passport holders need a UAE tourist visa arranged before travel. Indians with a valid US visa or green card, or a UK or EU residence permit, can usually get a visa on arrival."],
+  ["How early can I apply for a Schengen visa from India?", "Up to 6 months before you travel, and at least 15 days before. For a July trip, that means applying from January."],
+  ["Can Udan apply for my visa?", `Yes. We tell you which visa you need, give you a document checklist, check your documents, help with the forms and book the appointment. Call ${SITE.phones[0].display}. The decision is always the embassy's.`],
+];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  },
+];
+---
+
+<Base
+  title="Visa rules for Indian passport holders"
+  description={`Do Indians need a visa? Nepal, Thailand, Maldives, Mauritius, Bali, Sri Lanka, Vietnam, Japan, Dubai, Singapore, Schengen, UK, US and more, checked ${CHECKED}. Udan, Vadodara, handles the visa with your trip.`}
+  jsonLd={jsonLd}
+>
+  <section class="py-12 md:py-16">
+    <div class="container mx-auto max-w-4xl px-4 md:px-6">
+      <p class="text-sm font-semibold uppercase tracking-wide text-udan-orange">Checked {CHECKED}</p>
+      <h1 class="mt-2 text-3xl font-bold text-udan-charcoal md:text-4xl">Visa rules for Indian passport holders</h1>
+      <p class="mt-4 text-lg text-udan-gray">
+        What an Indian passport needs for the trips our travellers ask about most, from no visa at all to an embassy appointment. Rules change, so we check them
+        again for your dates and handle the visa with your booking.
+      </p>
+
+      <div class="mt-8 overflow-x-auto rounded-xl bg-white shadow-sm ring-1 ring-black/5">
+        <table class="w-full min-w-[640px] text-left">
+          <thead class="border-b text-sm uppercase tracking-wide text-udan-gray">
+            <tr><th class="p-4">Destination</th><th class="p-4">What Indians need</th><th class="p-4">Good to know</th></tr>
+          </thead>
+          <tbody>
+            {
+              rows.map((r) => (
+                <tr class="border-b align-top last:border-0">
+                  <td class="p-4 font-semibold text-udan-charcoal">{r.link ? <a class="underline" href={r.link}>{r.country}</a> : r.country}</td>
+                  <td class="p-4 text-udan-charcoal">{r.need}</td>
+                  <td class="p-4 text-udan-gray">{r.detail}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="mt-12 text-2xl font-bold text-udan-charcoal">Questions travellers ask</h2>
+      <div class="mt-5 space-y-6">
+        {
+          faqs.map(([q, a]) => (
+            <div>
+              <h3 class="text-lg font-semibold text-udan-charcoal">{q}</h3>
+              <p class="mt-1 text-lg text-udan-gray">{a}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-12 rounded-2xl bg-udan-orange/5 p-6 md:p-8">
+        <h2 class="text-2xl font-bold text-udan-charcoal">Let us handle the visa with your trip</h2>
+        <p class="mt-2 text-lg text-udan-gray">Flights, hotels and the visa in one booking, from our office in Sayajiganj, Vadodara.</p>
+        <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+          <a href="/quote" class="btn-primary px-8 py-3 text-lg">Get a free quote</a>
+          <a href="/visa" class="btn-outline px-8 py-3 text-lg">Visa services</a>
+        </div>
+      </div>
+
+      <p class="mt-10 text-sm text-udan-gray">
+        Sources, checked {CHECKED}: Royal Thai Embassy New Delhi and News On AIR (Thailand); Singapore Consulate Mumbai; Embassy of Japan in India; evisa.gov.vn;
+        Swiss Embassy in India and VFS Global (Schengen); evisa.gov.tr; etakenya.go.ke; eta.gov.lk; Government of Mauritius; Khaleej Times (UAE); Ministry of External
+        Affairs. The decision on any visa is always the embassy's or the immigration officer's.
+      </p>
+    </div>
+  </section>
+</Base>

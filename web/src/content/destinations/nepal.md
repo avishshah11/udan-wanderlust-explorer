@@ -19,6 +19,13 @@ itinerary:
     plan: Pokhara. A boat on Phewa Lake, and sunrise over the Annapurna range from Sarangkot.
   - days: Day 5
     plan: Back to Kathmandu and the flight home.
+faqs:
+  - q: "Do Indians need a visa for Nepal?"
+    a: "No. Indian citizens can visit Nepal without a visa; carry your passport or your voter ID card."
+  - q: "When is the best time to visit Nepal?"
+    a: "October and November, and March and April, for the clearest mountain views."
+  - q: "How many days are enough for Kathmandu and Pokhara?"
+    a: "Five days covers the temples of Kathmandu and two days at Pokhara by Phewa Lake."
 ---
 
 Nepal is close, familiar and easy: Indian citizens do not need a visa. Carry your passport or your voter ID card.
