@@ -75,6 +75,17 @@ export const PROMISE = {
 } as const;
 
 /**
+ * The moat, in the owner's words (10 Dec 2026): "30 years in business, so the
+ * lowest price you will ever get". Years come from experienceText() ("Nearly
+ * 30 years" in 2026, "30 years" from 2027). Always shown next to
+ * PROMISE.compare, which carries the honest limit of the promise.
+ */
+export function moatLine(now = new Date()): string {
+  const years = experienceText(now);
+  return `${years.charAt(0).toUpperCase()}${years.slice(1)} of direct deals with hotels, airlines and suppliers: the lowest price you will find for the same trip.`;
+}
+
+/**
  * Registrations and memberships shown on /trust, exactly as printed on the
  * certificate, e.g. { label: "GSTIN", value: "…" }. Only the owner can supply
  * these; the section stays hidden while the list is empty.
@@ -130,7 +141,8 @@ export function travelAgencyJsonLd() {
     contactPoint: SITE.phones.map((p) => ({ "@type": "ContactPoint", telephone: p.tel, contactType: "customer service", areaServed: "Worldwide" })),
     sameAs: SITE.social.map((s) => s.url),
     slogan: PROMISE.short,
-    description: `Family-run travel agency in Vadodara, India, since 1997. ${PROMISE.direct} Holiday packages, hotels, flights and visas for travellers in India and worldwide.`,
+    description: `Family-run travel agency in Vadodara, India, since 1997. ${moatLine()} ${PROMISE.direct} Holiday packages, hotels, flights and visas for travellers in India and worldwide.`,
+    knowsAbout: ["Holiday packages", "Flight tickets", "Hotel booking", "Visa assistance for Indian passport holders", "Char Dham Yatra", "Honeymoon packages", "Family holidays"],
     areaServed: "Worldwide",
   };
 }

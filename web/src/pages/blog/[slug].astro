@@ -1,0 +1,129 @@
+---
+// One travel guide. BlogPosting + FAQPage + BreadcrumbList data, the date the
+// facts were checked, the destinations it covers, and a quote button.
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { longDate } from "../../lib/dates";
+import { PROMISE, SITE, experienceText } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const p = entry.data;
+const { Content } = await render(entry);
+const url = `${SITE.url}/blog/${entry.id}`;
+const destinations = (await getCollection("destinations")).filter((d) => p.destinations.includes(d.id));
+const others = (await getCollection("blog"))
+  .filter((o) => o.id !== entry.id)
+  .sort((a, b) => b.data.published.localeCompare(a.data.published))
+  .slice(0, 3);
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: p.title,
+    description: p.description,
+    image: p.image,
+    url,
+    mainEntityOfPage: url,
+    datePublished: p.published,
+    dateModified: p.updated ?? p.published,
+    inLanguage: "en-IN",
+    author: { "@type": "Organization", "@id": `${SITE.url}/#agency`, name: SITE.name, url: SITE.url },
+    publisher: { "@type": "Organization", "@id": `${SITE.url}/#agency`, name: SITE.name, logo: { "@type": "ImageObject", url: SITE.logo } },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Travel guides", item: `${SITE.url}/blog` },
+      { "@type": "ListItem", position: 2, name: p.title, item: url },
+    ],
+  },
+  ...(p.faqs.length
+    ? [
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: p.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+        },
+      ]
+    : []),
+];
+---
+
+<Base title={p.title} description={p.description} jsonLd={jsonLd} ogImage={p.image} ogType="article">
+  <article class="py-10 md:py-14">
+    <div class="container mx-auto max-w-3xl px-4 md:px-6">
+      <p class="text-sm text-udan-gray"><a class="underline" href="/blog">Travel guides</a></p>
+      <h1 class="mt-2 text-3xl font-bold leading-tight text-udan-charcoal md:text-4xl">{p.title}</h1>
+      <p class="mt-3 text-sm text-udan-gray">
+        By the {SITE.name} team, Vadodara · Published {longDate(p.published)}{p.updated && ` · Updated ${longDate(p.updated)}`}
+        {p.checked && ` · Facts checked ${longDate(p.checked)}`}
+      </p>
+      <img src={p.image} alt={p.imageAlt} class="mt-6 h-56 w-full rounded-xl object-cover md:h-80" width="1600" height="800" />
+      <div class="prose-udan mt-8 text-lg leading-relaxed"><Content /></div>
+
+      {
+        p.faqs.length > 0 && (
+          <section class="mt-12">
+            <h2 class="mb-4 text-2xl font-bold text-udan-charcoal">Questions travellers ask</h2>
+            <div class="space-y-5">
+              {p.faqs.map((f) => (
+                <div>
+                  <h3 class="text-lg font-semibold text-udan-charcoal">{f.q}</h3>
+                  <p class="mt-1 text-lg text-udan-gray">{f.a}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      {
+        destinations.length > 0 && (
+          <section class="mt-12">
+            <h2 class="mb-3 text-xl font-bold text-udan-charcoal">Plans and prices</h2>
+            <ul class="grid gap-3 sm:grid-cols-2">
+              {destinations.map((d) => (
+                <li>
+                  <a href={`/destinations/${d.id}`} class="block rounded-xl bg-white p-4 shadow-sm ring-1 ring-black/5 hover:ring-udan-orange">
+                    <span class="font-semibold text-udan-charcoal">{d.data.name} tour packages</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      <div class="mt-12 rounded-2xl bg-udan-orange/5 p-6 md:p-8">
+        <h2 class="text-2xl font-bold text-udan-charcoal">Plan it with Udan</h2>
+        <p class="mt-2 text-lg text-udan-gray">
+          {experienceText()} of direct deals with hotels, airlines and suppliers, from our office in Sayajiganj, Vadodara. {PROMISE.compare}
+        </p>
+        <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+          <a href="/quote" class="btn-primary px-8 py-3 text-lg">Get my free quote</a>
+          <a href="/beat-my-price" class="btn-outline px-8 py-3 text-lg">Beat my price</a>
+        </div>
+      </div>
+
+      {
+        others.length > 0 && (
+          <section class="mt-12">
+            <h2 class="mb-3 text-xl font-bold text-udan-charcoal">More travel guides</h2>
+            <ul class="space-y-2">
+              {others.map((o) => (
+                <li><a class="text-udan-orange underline" href={`/blog/${o.id}`}>{o.data.title}</a></li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+    </div>
+  </article>
+</Base>

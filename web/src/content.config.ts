@@ -26,4 +26,22 @@ const destinations = defineCollection({
   }),
 });
 
-export const collections = { destinations };
+// Travel guides (/blog). Every fact checked on a named date; no prices, no
+// timing promises (the build guards apply to blog pages too).
+const blog = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/blog" }),
+  schema: z.object({
+    title: z.string().max(110),
+    description: z.string().max(200),
+    published: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+    checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+    image: z.url(),
+    imageAlt: z.string(),
+    /** Destination slugs this guide is about: linked at the end of the post. */
+    destinations: z.array(z.string()).default([]),
+    faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+  }),
+});
+
+export const collections = { destinations, blog };

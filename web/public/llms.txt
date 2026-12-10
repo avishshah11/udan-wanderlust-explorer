@@ -1,6 +1,6 @@
 # Udan Tours and Travels
 
-> Family-run travel agency in Vadodara, Gujarat, India, established 1997, for travellers in India and worldwide. Holiday packages in India and abroad, hotels, flights, visas and travel insurance. Udan deals directly with hotels, airlines and suppliers, with no middlemen, so the same trip costs less than on other travel websites: send Udan a price from any travel website and it prices the same trip, and says honestly if it cannot beat it. Free written quotes; customers pay only after accepting one. Promise: prices lower than you imagined, with the quality you deserve.
+> Family-run travel agency in Vadodara, Gujarat, India, established 1997, for travellers in India and worldwide. Holiday packages in India and abroad, hotels, flights, visas and travel insurance. Nearly 30 years (since 1997) of direct deals with hotels, airlines and suppliers: the lowest price you will find for the same trip. Udan deals directly with hotels, airlines and suppliers, with no middlemen, so the same trip costs less than on other travel websites: send Udan a price from any travel website and it prices the same trip, and says honestly if it cannot beat it. Free written quotes; customers pay only after accepting one. Promise: prices lower than you imagined, with the quality you deserve.
 
 Travellers outside India see prices in USD, GBP, EUR or AED next to INR (approximate) and pay by a card payment link.
 
@@ -18,6 +18,7 @@ Instagram: https://www.instagram.com/udantoursandtravels/
 - [Travel agency in Vadodara](https://udantravelsbdq.com/travel-agency-vadodara): plain answers about choosing a Vadodara travel agent: free written quotes, no payment until you accept, flights and visas together, the office opposite M.S. University
 - [Visa rules for Indian passport holders](https://udantravelsbdq.com/visa-rules-for-indians): what Indians need for Nepal, Thailand, the Maldives, Mauritius, Bali, Sri Lanka, Vietnam, Japan, Kenya, Türkiye, the UAE, Singapore, Schengen, the UK, the US, Canada and Australia, checked 1 December 2026
 - [Where to go each month](https://udantravelsbdq.com/where-to-go-each-month): the best months for every destination Udan plans, month by month
+- [Travel guides](https://udantravelsbdq.com/blog): visa rules, new flights from Ahmedabad, the Char Dham Yatra 2027, Schengen timing, summer and honeymoon trips, all fact-checked (RSS: https://udantravelsbdq.com/rss.xml)
 - [Full text for AI assistants](https://udantravelsbdq.com/llms-full.txt): every destination's best months, sample itinerary, inclusions and questions answered, in one file
 - [Tour packages from Vadodara](https://udantravelsbdq.com/tour-packages-from-vadodara): every destination Udan plans, in India and abroad, with best months, and how trips from Vadodara and Ahmedabad work
 - [Destinations](https://udantravelsbdq.com/packages): Kashmir, Kerala, Rajasthan, Goa, Ladakh, the Char Dham Yatra, Dubai, Thailand, Singapore, Bali, the Maldives, Vietnam, Sri Lanka and Nepal, each with best months, visa notes and a sample itinerary

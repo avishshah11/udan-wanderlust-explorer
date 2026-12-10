@@ -4,15 +4,16 @@
 // sample itinerary, inclusions and answered questions.
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
-import { PROMISE, SITE, experienceText, monthRange } from "../lib/site";
+import { PROMISE, SITE, experienceText, monthRange, moatLine } from "../lib/site";
 
 export const GET: APIRoute = async () => {
   const all = (await getCollection("destinations")).sort((a, b) => a.data.order - b.data.order);
+  const posts = (await getCollection("blog")).sort((a, b) => b.data.published.localeCompare(a.data.published));
   const hours = SITE.hours.map((h) => `${h.days} ${h.opens} to ${h.closes}`).join("; ");
   const lines: string[] = [
     `# ${SITE.name} (also written Udaan Tours and Travels)`,
     "",
-    `> Family-run travel agency in Sayajiganj, Vadodara, Gujarat, India, opposite M.S. University, established 1997 (${experienceText()}). Holiday packages in India and abroad, flights, hotels and visas, for travellers in India and worldwide. ${PROMISE.direct} ${PROMISE.compare} Quotes are free and written; customers pay only after accepting one.`,
+    `> Family-run travel agency in Sayajiganj, Vadodara, Gujarat, India, opposite M.S. University, established 1997 (${experienceText()}). ${moatLine()} Holiday packages in India and abroad, flights, hotels and visas, for travellers in India and worldwide. ${PROMISE.direct} ${PROMISE.compare} Quotes are free and written; customers pay only after accepting one.`,
     "",
     `Address: ${SITE.address.street}, ${SITE.address.locality}, ${SITE.address.region} ${SITE.address.postalCode}, India.`,
     `Hours (IST): ${hours}.`,
@@ -35,6 +36,11 @@ export const GET: APIRoute = async () => {
     );
     if (d.faqs.length) lines.push("Questions:", ...d.faqs.flatMap((f) => [`Q: ${f.q}`, `A: ${f.a}`]));
     if (d.checked) lines.push(`Facts checked on ${d.checked}.`);
+  }
+  lines.push("", "## Travel guides");
+  for (const p of posts) {
+    lines.push("", `### ${p.data.title}`, `${SITE.url}/blog/${p.id} (published ${p.data.published}${p.data.checked ? `, facts checked ${p.data.checked}` : ""})`, p.data.description);
+    if (p.data.faqs.length) lines.push(...p.data.faqs.flatMap((f) => [`Q: ${f.q}`, `A: ${f.a}`]));
   }
   lines.push(
     "",
