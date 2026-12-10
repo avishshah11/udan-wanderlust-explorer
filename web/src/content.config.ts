@@ -19,6 +19,10 @@ const destinations = defineCollection({
     imageAlt: z.string(),
     inclusions: z.array(z.string()).min(1),
     itinerary: z.array(z.object({ days: z.string(), plan: z.string() })).min(1),
+    /** Questions travellers ask search engines and AI assistants, answered plainly (rendered with FAQPage data). */
+    faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    /** The date the facts on this page (visas, flights, seasons) were last checked, YYYY-MM-DD. */
+    checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   }),
 });
 

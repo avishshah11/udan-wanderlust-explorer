@@ -21,6 +21,16 @@ itinerary:
     plan: Pahalgam, or Sonmarg, for a quieter day in the valleys.
   - days: Day 6
     plan: Back to Srinagar for the flight home.
+checked: "2026-12-01"
+faqs:
+  - q: "When does it snow in Kashmir?"
+    a: "January and February bring the most reliable snow, especially in Gulmarg. December can have snow too, but it varies from year to year."
+  - q: "How high does the Gulmarg Gondola go?"
+    a: "About 3,980 metres at the top of its second stage, which runs only when the weather allows. The first stage, to Kongdori, has snow play and sledging through the winter."
+  - q: "Do we need a passport for Kashmir?"
+    a: "No. Kashmir is in India; carry a government photo ID."
+  - q: "When is Kashmir green and full of flowers?"
+    a: "April to June, when the meadows are green and the gardens bloom. September and October are pleasant too."
 ---
 
 Kashmir is the snow trip our families ask for every winter. January and February bring the most reliable snow; the Gulmarg Gondola climbs to about 3,980 metres, and its first stage at Kongdori has snow play and sledging for children and grandparents alike. The upper stage runs only when the weather allows.

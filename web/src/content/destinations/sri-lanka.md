@@ -22,6 +22,18 @@ itinerary:
     plan: Nuwara Eliya and Ella. Tea estates, waterfalls and the Nine Arch Bridge.
   - days: Days 6 to 7
     plan: The south coast. Galle Fort and the beaches, then Colombo for the flight home.
+checked: "2026-12-01"
+faqs:
+  - q: "Do Indians need a visa for Sri Lanka?"
+    a: "Indians need an electronic travel authorisation before they fly. Apply only on the official site, eta.gov.lk, or let us file it with your booking."
+  - q: "Is there a direct flight from Ahmedabad to Colombo?"
+    a: "Yes. FitsAir started non-stop flights from Ahmedabad to Colombo in June 2026."
+  - q: "Is the Kandy to Ella train running?"
+    a: "Only part of the line. The Nanu Oya to Badulla stretch, through Ella and over the Nine Arch Bridge, is running; Kandy to Nanu Oya is still closed after the cyclone, so we plan that part by road."
+  - q: "When is the best time to visit Sri Lanka?"
+    a: "December to April for the west and south coasts and the hill country."
+  - q: "Where are the Ramayana places in Sri Lanka?"
+    a: "Places traditionally linked to the Ramayana include the Seetha Amman Temple near Nuwara Eliya, Hakgala Garden and Ravana Falls near Ella."
 ---
 
 Since June 2026, FitsAir flies non-stop from Ahmedabad to Colombo, which makes Sri Lanka one of the closest international holidays for Gujarat.

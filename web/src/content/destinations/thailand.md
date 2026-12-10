@@ -22,6 +22,18 @@ itinerary:
     plan: Krabi. Long-tail boats, limestone cliffs and island hopping in the Andaman Sea.
   - days: Day 7
     plan: Home, or two extra nights in Bangkok for the Grand Palace and Wat Pho.
+checked: "2026-12-01"
+faqs:
+  - q: "Do Indians need a visa for Thailand?"
+    a: "No. From 15 September 2026, Indian tourists can visit Thailand visa-free for up to 30 days. Fill in the free Thailand Digital Arrival Card online before you land."
+  - q: "Is Thailand still 60 days visa-free for Indians?"
+    a: "No. The 60-day exemption has ended; for tourism it is now 30 days. A one-time extension may be possible at an immigration office, but it is not guaranteed."
+  - q: "When is the best time to visit Phuket and Krabi?"
+    a: "November to April, the dry season on the Andaman coast."
+  - q: "Can you swim at Maya Bay?"
+    a: "No. You can walk on the beach and take photos, but swimming is not allowed."
+  - q: "Are there flights from Ahmedabad to Thailand?"
+    a: "There are non-stop flights from Ahmedabad to Bangkok and from Mumbai to Phuket. We find the best route for your dates."
 ---
 
 Thailand is the easiest international holiday for most of our travellers. Since 15 September 2026, Indian tourists can stay visa-free for up to 30 days; you fill in the free Thailand Digital Arrival Card online in the three days before you land, and we help with it.

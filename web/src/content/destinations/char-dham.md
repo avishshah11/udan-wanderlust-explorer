@@ -23,6 +23,18 @@ itinerary:
     plan: Badrinath Dham, and Mana village nearby.
   - days: Day 10
     plan: Down to Rishikesh and the journey home.
+checked: "2026-12-01"
+faqs:
+  - q: "When will the Char Dham Yatra 2027 open?"
+    a: "The temples usually open in late April or May. The 2027 dates are not announced yet: by tradition, Badrinath's opening date is announced on Basant Panchami (11 February 2027) and Kedarnath's on Mahashivratri (6 March 2027)."
+  - q: "Is registration needed for the Char Dham Yatra?"
+    a: "Yes. Registration is mandatory and free on the Uttarakhand government portal, registrationandtouristcare.uk.gov.in. We register every member of your group."
+  - q: "How do I book a Kedarnath helicopter ticket?"
+    a: "Only on IRCTC HeliYatra, heliyatra.irctc.co.in, after yatra registration. Tickets sell out fast when booking opens; never buy them from anyone else."
+  - q: "How long is the Kedarnath trek?"
+    a: "About 16 to 17 km from Gaurikund to the temple, which stands at about 3,586 metres. Ponies, palkis and helicopters are the alternatives."
+  - q: "What is the best time for the Char Dham Yatra?"
+    a: "May and June, and September and October. July and August bring landslide risk on the hill roads."
 ---
 
 The temples open in late April or May and close for winter in November. The 2027 opening dates are not announced yet: by tradition, Badrinath's date is announced on Basant Panchami (11 February 2027) and Kedarnath's on Mahashivratri (6 March 2027), while Gangotri and Yamunotri open on Akshaya Tritiya.
