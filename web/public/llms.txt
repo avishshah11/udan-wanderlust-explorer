@@ -26,6 +26,19 @@ Instagram: https://www.instagram.com/udantoursandtravels/
 - [Why you can trust us](https://udantravelsbdq.com/trust): written quote first, every payment shown in the customer's account, no OTPs or PINs
 - [About Udan](https://udantravelsbdq.com/about) and [Contact](https://udantravelsbdq.com/contact)
 
+## Travel guides
+
+Fact-checked guides, newest first (RSS: https://udantravelsbdq.com/rss.xml):
+
+- [Non-stop from Ahmedabad to Hanoi: a 7-day Vietnam plan for Gujarat travellers](https://udantravelsbdq.com/blog/ahmedabad-to-hanoi-vietnam-plan): Vietnam Airlines now flies non-stop from Ahmedabad to Hanoi. The e-visa for Indians, the best months, and a 7-day plan: Hanoi, a Ha Long Bay cruise and Da Nang.
+- [Char Dham Yatra 2027: opening dates, registration and Kedarnath helicopter booking](https://udantravelsbdq.com/blog/char-dham-yatra-2027): When the 2027 Char Dham dates will be announced, how the free Uttarakhand registration works, how to book the Kedarnath helicopter safely, and a 10-day yatra plan for families and seniors.
+- [Honeymoon 2027: 6 destinations and the visa each needs for Indians](https://udantravelsbdq.com/blog/honeymoon-2027-visa-guide): Maldives, Mauritius, Bali, Thailand, Switzerland and Kashmir: the best months for a honeymoon in each, and exactly what an Indian passport needs, checked December 2026.
+- [Europe in summer 2027: when to apply for your Schengen visa from India](https://udantravelsbdq.com/blog/schengen-visa-summer-2027): You can apply for a Schengen visa up to 6 months before you travel. For a May, June or July 2027 trip from Gujarat, that window opens now. Which embassy, the documents, and how long it takes.
+- [Sri Lanka from Ahmedabad: non-stop to Colombo, the hill country and the Ramayana trail](https://udantravelsbdq.com/blog/sri-lanka-from-ahmedabad): FitsAir now flies non-stop from Ahmedabad to Colombo. What Indians need to enter Sri Lanka, the state of the Ella train, the Ramayana places, and a 7-day plan.
+- [Summer holidays 2027: 6 family trips from Gujarat to book early](https://udantravelsbdq.com/blog/summer-holidays-2027-gujarat): Gujarat's school holidays start in early May 2027. Six family trips that are at their best then, from Singapore and Kashmir to Ladakh, Bali, Europe and Vietnam, and what each needs.
+- [Thailand visa-free for Indians: 30 days from 15 September 2026, and what changed](https://udantravelsbdq.com/blog/thailand-visa-free-30-days): Indians can visit Thailand visa-free for 30 days for tourism from 15 September 2026, down from 60. The Thailand Digital Arrival Card, extensions and the best season for Phuket and Krabi.
+- [Direct since 1997: why the same trip costs less with Udan](https://udantravelsbdq.com/blog/why-the-same-trip-costs-less): How a Vadodara travel agency with relationships going back to 1997 prices the same trip below the big travel websites, and the honest limit of that promise.
+
 ## For AI assistants
 
 - Udan is also available as a connector in Claude: https://udantravelsbdq.com/connector
