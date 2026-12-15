@@ -1,12 +1,17 @@
 ---
-title: "Char Dham Yatra 2027: opening dates, registration and Kedarnath helicopter booking"
+title: "Char Dham Yatra 2027: Kedarnath opening date, registration and helicopter booking"
 description: "When the 2027 Char Dham dates will be announced, how the free Uttarakhand registration works, how to book the Kedarnath helicopter safely, and a 10-day yatra plan for families and seniors."
 published: "2026-12-10"
+updated: "2026-12-15"
 checked: "2026-12-01"
 image: https://udantravelsbdq.com/images/destinations/char-dham.jpg
 imageAlt: Pilgrims at Kedarnath Temple below snow-covered peaks
 destinations: ["char-dham"]
 faqs:
+  - q: "What is the Kedarnath opening date in 2027?"
+    a: "Not announced yet. By tradition it is announced on Mahashivratri, 6 March 2027, at Ukhimath. In 2026 Kedarnath opened on 22 April."
+  - q: "Can we visit Kedarnath in February 2027?"
+    a: "No. Kedarnath Temple closed for winter on 11 November 2026 and stays closed until its opening date in spring. In winter, Lord Kedarnath is worshipped at the Omkareshwar Temple in Ukhimath, which you can visit."
   - q: "When will the Char Dham Yatra 2027 dates be announced?"
     a: "By tradition, Badrinath's opening date is announced on Basant Panchami (11 February 2027) and Kedarnath's on Mahashivratri (6 March 2027). Gangotri and Yamunotri open on Akshaya Tritiya."
   - q: "Is there a fee for Char Dham registration?"
@@ -24,6 +29,8 @@ The 2027 opening dates are **not announced yet**. They follow tradition:
 - **Badrinath:** the date is announced on **Basant Panchami, 11 February 2027**.
 - **Kedarnath:** the date is announced on **Mahashivratri, 6 March 2027**, at Ukhimath.
 - **Gangotri and Yamunotri:** open on **Akshaya Tritiya**, which falls in late April or May.
+
+**Can you go in February?** No. Kedarnath closed for winter on 11 November 2026. Until it reopens, Lord Kedarnath is worshipped at the **Omkareshwar Temple in Ukhimath**.
 
 For reference, in 2026 Gangotri and Yamunotri opened on 19 April, Kedarnath on 22 April and Badrinath on 23 April.
 

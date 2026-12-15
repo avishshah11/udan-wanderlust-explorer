@@ -1,12 +1,15 @@
 ---
-title: "Summer holidays 2027: 6 family trips from Gujarat to book early"
-description: "Gujarat's school holidays start in early May 2027. Six family trips that are at their best then, from Singapore and Kashmir to Ladakh, Bali, Europe and Vietnam, and what each needs."
+title: "Summer vacation 2027 in Gujarat: 6 family trips to book early, and what each needs"
+description: "Planning the summer vacation 2027 from Gujarat? Six family trips at their best in May and June, from Singapore and Kashmir to Ladakh, Bali, Europe and Vietnam, and what each needs."
 published: "2026-12-10"
+updated: "2026-12-15"
 checked: "2026-12-01"
 image: https://udantravelsbdq.com/images/blog/summer-singapore.jpg
 imageAlt: The Supertree Grove at Gardens by the Bay, Singapore, lit up at night
 destinations: ["singapore", "kashmir", "ladakh", "bali", "vietnam"]
 faqs:
+  - q: "When does summer vacation 2027 start in Gujarat?"
+    a: "Gujarat's school summer vacation usually starts in early May. For 2027, news reports give 3 May to 6 June; check your own school's calendar before you book."
   - q: "When should we book summer holidays for May 2027?"
     a: "As early as you can, ideally before board exams begin in late February. May and June are the busiest weeks for family hotels and flights."
   - q: "Which summer trips need no passport?"

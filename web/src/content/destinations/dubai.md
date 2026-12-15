@@ -26,6 +26,8 @@ itinerary:
     plan: A morning at the beach or the shops, and the flight home.
 checked: "2026-12-01"
 faqs:
+  - q: "Do you plan Dubai tour packages from Vadodara?"
+    a: "Yes. Udan Tours and Travels in Vadodara, established 1997, plans Dubai tour packages with flights from Ahmedabad, the UAE visa, hotels, transfers, a desert safari and an Abu Dhabi day. We price the trip directly with hotels and airlines and send a free written quote first."
   - q: "Do Indians need a visa for Dubai?"
     a: "Most Indian passport holders need a UAE tourist visa arranged before travel, which we file with your booking. Indians with a valid US visa or green card, or a UK or EU residence permit, can usually get a visa on arrival instead."
   - q: "When is the Dubai Shopping Festival 2026-27?"
@@ -38,7 +40,7 @@ faqs:
     a: "Yes, as a day trip. The mandir is closed on Mondays and asks visitors to register in advance, which we arrange."
 ---
 
-Dubai is one of the trips our Vadodara families ask for most, and it is easy to reach: there are non-stop flights from Ahmedabad. Winter, from November to March, is the comfortable season, and the Dubai Shopping Festival runs from 4 December 2026 to 17 January 2027, with two drone shows every night along the waterfront.
+A Dubai tour package from Vadodara is one of the trips our families ask for most, and it is easy to reach: there are non-stop flights from Ahmedabad. Winter, from November to March, is the comfortable season, and the Dubai Shopping Festival runs from 4 December 2026 to 17 January 2027, with two drone shows every night along the waterfront.
 
 **Visa.** Most Indian passport holders need a UAE tourist visa arranged before they fly, and we file it with your booking. Indians who hold a valid US visa or green card, or a residence permit from the UK or the EU, can usually get a visa on arrival instead; we check what applies to you.
 
