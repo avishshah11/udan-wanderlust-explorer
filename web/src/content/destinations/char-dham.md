@@ -25,6 +25,8 @@ itinerary:
     plan: Down to Rishikesh and the journey home.
 checked: "2026-12-01"
 faqs:
+  - q: "Do you plan Char Dham Yatra packages from Vadodara?"
+    a: "Yes. Udan Tours and Travels in Vadodara, established 1997, plans the Char Dham Yatra for Gujarat families, and the Do Dham of Kedarnath and Badrinath: the train or flight to Haridwar or Dehradun, yatra registration, hotels along the route, a car with a driver, and help with the Kedarnath helicopter booking. You get a free written quote first."
   - q: "When will the Char Dham Yatra 2027 open?"
     a: "The temples usually open in late April or May. The 2027 dates are not announced yet: by tradition, Badrinath's opening date is announced on Basant Panchami (11 February 2027) and Kedarnath's on Mahashivratri (6 March 2027)."
   - q: "Is registration needed for the Char Dham Yatra?"
@@ -37,7 +39,7 @@ faqs:
     a: "May and June, and September and October. July and August bring landslide risk on the hill roads."
 ---
 
-The temples open in late April or May and close for winter in November. The 2027 opening dates are not announced yet: by tradition, Badrinath's date is announced on Basant Panchami (11 February 2027) and Kedarnath's on Mahashivratri (6 March 2027), while Gangotri and Yamunotri open on Akshaya Tritiya.
+Our Char Dham Yatra packages from Vadodara cover all four dhams, or Kedarnath and Badrinath as a Do Dham, with registration, hotels and the car arranged for you. The temples open in late April or May and close for winter in November. The 2027 opening dates are not announced yet: by tradition, Badrinath's date is announced on Basant Panchami (11 February 2027) and Kedarnath's on Mahashivratri (6 March 2027), while Gangotri and Yamunotri open on Akshaya Tritiya.
 
 **Registration.** Yatra registration is mandatory and free, on the Uttarakhand government's portal, registrationandtouristcare.uk.gov.in. We do it for every member of your group.
 
