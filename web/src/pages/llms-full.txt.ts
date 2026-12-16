@@ -1,9 +1,10 @@
 // /llms-full.txt: the whole site's facts in one plain-text file for AI
 // assistants (the llms.txt convention), built from the same content as the
 // pages so it never drifts: business facts, every destination's best months,
-// sample itinerary, inclusions and answered questions.
+// sample itinerary, inclusions, answered questions and any real dated quote.
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
+import { realQuoteIsCurrent, realQuoteSentence } from "../lib/real-quote";
 import { PROMISE, SITE, experienceText, monthRange, moatLine } from "../lib/site";
 
 export const GET: APIRoute = async () => {
@@ -35,6 +36,7 @@ export const GET: APIRoute = async () => {
       ...d.itinerary.map((s) => `- ${s.days}: ${s.plan}`),
     );
     if (d.faqs.length) lines.push("Questions:", ...d.faqs.flatMap((f) => [`Q: ${f.q}`, `A: ${f.a}`]));
+    if (d.realQuote && realQuoteIsCurrent(d.realQuote)) lines.push(realQuoteSentence(d.realQuote, d.name));
     if (d.checked) lines.push(`Facts checked on ${d.checked}.`);
   }
   lines.push("", "## Travel guides");

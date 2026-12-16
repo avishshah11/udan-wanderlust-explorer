@@ -3,7 +3,9 @@ import { getCollection, render } from "astro:content";
 import { BAND_COVERS, BAND_EXCLUDES, describeBand } from "@udan/core/rate-card";
 import PriceBands from "../../components/PriceBands.astro";
 import Base from "../../layouts/Base.astro";
+import { longDate } from "../../lib/dates";
 import { bandsFor, headlineBand, loadRateCard } from "../../lib/rate-card";
+import { REAL_QUOTE_MAX_AGE_MONTHS, priceText, realQuoteIsCurrent, realQuoteOffer, tripText } from "../../lib/real-quote";
 import { SITE, monthRange } from "../../lib/site";
 
 export async function getStaticPaths() {
@@ -28,19 +30,33 @@ const quoteHref = `/quote?destination=${encodeURIComponent(d.name)}`;
 const rateCard = await loadRateCard();
 const { anyMonth, byMonth } = bandsFor(rateCard, entry.id);
 const headline = headlineBand(rateCard, entry.id);
-const trip = headline && {
+const pageUrl = `${SITE.url}/destinations/${entry.id}`;
+// A real quote the owner published, while it is recent enough to help.
+const quote = d.realQuote && realQuoteIsCurrent(d.realQuote) ? d.realQuote : null;
+if (d.realQuote && !quote) {
+  console.warn(`[real quote] ${entry.id}: the quote from ${d.realQuote.quoted} is over ${REAL_QUOTE_MAX_AGE_MONTHS} months old, so it is not shown. Ask the owner for a newer one.`);
+}
+const offers = [
+  ...(headline
+    ? [
+        {
+          "@type": "AggregateOffer",
+          priceCurrency: "INR",
+          lowPrice: headline.lowPerAdult,
+          highPrice: headline.highPerAdult,
+          offerCount: headline.sampleCount,
+          description: `Typical price per adult on twin sharing for ${describeBand(headline)}, from ${headline.sampleCount} past Udan quotes. Covers ${BAND_COVERS}; ${BAND_EXCLUDES} are priced separately.`,
+        },
+      ]
+    : []),
+  ...(quote ? [realQuoteOffer(quote, d.name, pageUrl, `${SITE.url}/#agency`)] : []),
+];
+const trip = offers.length > 0 && {
   "@context": "https://schema.org",
   "@type": "TouristTrip",
   name: `${d.name} holiday`,
   provider: { "@id": `${SITE.url}/#agency` },
-  offers: {
-    "@type": "AggregateOffer",
-    priceCurrency: "INR",
-    lowPrice: headline.lowPerAdult,
-    highPrice: headline.highPerAdult,
-    offerCount: headline.sampleCount,
-    description: `Typical price per adult on twin sharing for ${describeBand(headline)}, from ${headline.sampleCount} past Udan quotes. Covers ${BAND_COVERS}; ${BAND_EXCLUDES} are priced separately.`,
-  },
+  offers: offers.length === 1 ? offers[0] : offers,
 };
 const place = {
   "@context": "https://schema.org",
@@ -48,7 +64,7 @@ const place = {
   name: d.name,
   description: d.summary,
   image: d.image,
-  url: `${SITE.url}/destinations/${entry.id}`,
+  url: pageUrl,
   ...(d.name !== d.country ? { containedInPlace: { "@type": "Country", name: d.country } } : {}),
 };
 const faqLd = d.faqs.length
@@ -146,10 +162,22 @@ const breadcrumbs = {
               </p>
             )
           }
+          {
+            quote && (
+              <div class="mt-6 rounded-lg bg-white p-4 ring-1 ring-black/5" data-real-quote>
+                <h2 class="text-lg font-semibold text-udan-charcoal">A real Udan quote</h2>
+                <p class="mt-1 font-semibold text-udan-charcoal">{priceText(quote)}</p>
+                <p class="mt-1 text-sm text-udan-gray">{tripText(quote, d.name)}.</p>
+                <p class="mt-2 text-xs text-udan-gray">
+                  Quoted on {longDate(quote.quoted)}, valid until {longDate(quote.validUntil)} for those dates. Yours is priced for your own dates, party and hotels.
+                </p>
+              </div>
+            )
+          }
           <a href={quoteHref} class="btn-primary mt-6 w-full">Get a {d.name} quote</a>
         </div>
         <p class="text-sm text-udan-gray">
-          Seen a {d.name} price online? <a class="text-udan-orange underline" href="/beat-my-price">Send it and we will try to beat it.</a>
+          Found a lower {d.name} price? <a class="text-udan-orange underline" href="/beat-my-price">Send it to us</a>, and we tell you honestly if we can beat it.
         </p>
       </aside>
     </div>
