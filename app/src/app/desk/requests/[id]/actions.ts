@@ -2,6 +2,7 @@
 
 import {
   DOCUMENT_TYPES,
+  type DeliveryResult,
   type DocumentType,
   LINE_TYPES,
   type LineType,
@@ -26,11 +27,21 @@ import { after } from "next/server";
 import { requireStaff } from "@/lib/auth";
 import { endOfDayIst } from "@/lib/format";
 import { loadRates } from "@/lib/fx";
-import { documentsSinceLastEmail } from "@/lib/documents";
+import { type NewDocument, documentsSinceLastEmail, listedDocuments } from "@/lib/documents";
 import { notifyCustomerById, quotePath } from "@/lib/notify";
 import type { createClient } from "@/lib/supabase/server";
 
 type Supa = Awaited<ReturnType<typeof createClient>>;
+
+/** Why the email did not go out, or null when it did. */
+function emailFailure(results: readonly DeliveryResult[]): string | null {
+  const email = results.find((r) => r.channel === "email");
+  if (email?.ok) return null;
+  return email?.error ?? "the customer record was not found";
+}
+
+const relistNote = (documents: readonly NewDocument[]) =>
+  documents.length > 0 ? ` The new ${documents.length === 1 ? "document stays" : "documents stay"} on the list for your next message or quote.` : "";
 
 function done(id: string, params: Record<string, string>): never {
   revalidatePath(`/desk/requests/${id}`);
@@ -178,6 +189,7 @@ export async function sendQuote(fd: FormData) {
     loadRates(supabase),
     documentsSinceLastEmail(id),
   ]);
+  const version = (sent as { quote_version?: number } | null)?.quote_version ?? 1;
   if (req?.customers && req.total_sell_inr != null && req.valid_until) {
     const customer = req.customers;
     const validUntil = req.valid_until;
@@ -195,9 +207,12 @@ export async function sendQuote(fd: FormData) {
         revision: req.quote_version > 1,
         documents,
       });
-    after(() => notifyCustomerById(customer.id, id, "quote_ready", quotePath(req.reference), render));
+    // Awaited, not after(): the desk page this redirects to must already see
+    // which documents this email listed, or it offers them again.
+    const results = await notifyCustomerById(customer.id, id, "quote_ready", quotePath(req.reference), render, listedDocuments(documents));
+    const failed = emailFailure(results);
+    if (failed) done(id, { error: `Quote sent (version ${version}) and in their account, but the email did not go out (${failed}).${relistNote(documents)}` });
   }
-  const version = (sent as { quote_version?: number } | null)?.quote_version ?? 1;
   done(id, { notice: `Quote sent (version ${version}). The customer has it in their account and inbox.` });
 }
 
@@ -348,7 +363,7 @@ export async function sendMessage(fd: FormData) {
   if (error) done(id, { error: `The message was not sent: ${error.message}` });
 
   const render = (accountUrl: string) =>
-      deskMessageEmail({
+    deskMessageEmail({
       name: req!.customers?.name ?? null,
       reference: req!.reference,
       from: staff!.name,
@@ -356,7 +371,11 @@ export async function sendMessage(fd: FormData) {
       quoteUrl: accountUrl,
       documents,
     });
-  after(() => notifyCustomerById(req!.customer_id, id, "desk_message", quotePath(req!.reference), render));
+  // Awaited, not after(): the desk page this redirects to must already see
+  // which documents this email listed, or it offers them again.
+  const results = await notifyCustomerById(req!.customer_id, id, "desk_message", quotePath(req!.reference), render, listedDocuments(documents));
+  const failed = emailFailure(results);
+  if (failed) done(id, { error: `The message is in their account, but the email did not go out (${failed}).${relistNote(documents)}` });
   const listed = documents.length > 0 ? ` It lists ${documents.length === 1 ? "the new document" : `the ${documents.length} new documents`}.` : "";
   done(id, { notice: `Message sent to ${req!.customers?.email ?? "the customer"}.${listed} It is also in their account.` });
 }

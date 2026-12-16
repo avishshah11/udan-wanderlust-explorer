@@ -1,5 +1,5 @@
 import "server-only";
-import { type DeliveryResult, type EmailConfig, type RenderedEmail, SIGN_IN_LINK_NOTE, alertRecipients, notifyCustomer, sendEmail, withNote } from "@udan/core";
+import { type DeliveryResult, type EmailConfig, type Json, type RenderedEmail, SIGN_IN_LINK_NOTE, alertRecipients, notifyCustomer, sendEmail, withNote } from "@udan/core";
 import { publicEnv, serverEnv } from "@/lib/env";
 import { createServiceClient } from "@/lib/supabase/server";
 
@@ -10,14 +10,14 @@ export function emailConfig(): EmailConfig {
 export const quotePath = (reference: string) => `/account/quotes/${reference}`;
 export const deskUrl = (requestId: string) => `${publicEnv.appUrl}/desk/requests/${requestId}`;
 
-async function logDelivery(requestId: string | null, kind: string, results: DeliveryResult[]) {
+async function logDelivery(requestId: string | null, kind: string, results: DeliveryResult[], extra: Record<string, Json> = {}) {
   const service = createServiceClient();
   await service.from("audit_log").insert({
     action: "notification",
     table_name: "quote_requests",
     row_id: requestId,
     request_id: requestId,
-    detail: { kind, results: results.map((r) => ({ ...r })) },
+    detail: { kind, results: results.map((r) => ({ ...r })), ...extra },
   });
 }
 
@@ -36,10 +36,12 @@ async function accountLink(customerId: string, path: string): Promise<{ url: str
 }
 
 /**
- * Email the customer (plus any opted-in alert channel) and log the attempt.
- * `path` is the account page the email's button opens; `render` builds the
- * email around the link to it. Only call this for emails sent to the
- * customer's own address: the link signs whoever clicks it in.
+ * Email the customer (plus any opted-in alert channel) and log the attempt,
+ * with `extra` added to the audit row's detail. `path` is the account page the
+ * email's button opens; `render` builds the email around the link to it. Only
+ * call this for emails sent to the customer's own address: the link signs
+ * whoever clicks it in. Returns every delivery attempt (none when the customer
+ * is not found).
  */
 export async function notifyCustomerById(
   customerId: string,
@@ -47,14 +49,15 @@ export async function notifyCustomerById(
   kind: string,
   path: string,
   render: (accountUrl: string) => RenderedEmail,
-) {
+  extra: Record<string, Json> = {},
+): Promise<DeliveryResult[]> {
   const service = createServiceClient();
   const { data: c } = await service
     .from("customers")
     .select("email, phone, alert_whatsapp, alert_sms")
     .eq("id", customerId)
     .single();
-  if (!c) return;
+  if (!c) return [];
   const link = await accountLink(customerId, path);
   const email = link.signsIn ? withNote(render(link.url), SIGN_IN_LINK_NOTE) : render(link.url);
   const results = await notifyCustomer(
@@ -62,7 +65,8 @@ export async function notifyCustomerById(
     { email: c.email, phone: c.phone, alertWhatsapp: c.alert_whatsapp, alertSms: c.alert_sms },
     email,
   );
-  await logDelivery(requestId, kind, results);
+  await logDelivery(requestId, kind, results, extra);
+  return results;
 }
 
 /** Email the business inbox (STAFF_ALERT_EMAIL) and every active staff member who receives alerts. */
