@@ -1,8 +1,8 @@
 ---
 title: "Summer vacation 2027 in Gujarat: 6 family trips to book early, and what each needs"
-description: "Planning the summer vacation 2027 from Gujarat? Six family trips at their best in May and June, from Singapore and Kashmir to Ladakh, Bali, Europe and Vietnam, and what each needs."
+description: "Gujarat's summer vacation 2027 runs from 3 May to 6 June, news reports say. Six family trips at their best then, from Singapore and Kashmir to Bali and Europe, and three within Gujarat."
 published: "2026-12-10"
-updated: "2026-12-15"
+updated: "2026-12-16"
 checked: "2026-12-01"
 image: https://udantravelsbdq.com/images/blog/summer-singapore.jpg
 imageAlt: The Supertree Grove at Gardens by the Bay, Singapore, lit up at night
@@ -10,6 +10,10 @@ destinations: ["singapore", "kashmir", "ladakh", "bali", "vietnam"]
 faqs:
   - q: "When does summer vacation 2027 start in Gujarat?"
     a: "Gujarat's school summer vacation usually starts in early May. For 2027, news reports give 3 May to 6 June; check your own school's calendar before you book."
+  - q: "How long is the Gujarat summer vacation in 2027?"
+    a: "35 days, from 3 May to 6 June 2027, according to news reports of the Gujarat board's 2026-27 school calendar. Schools can differ, so check yours."
+  - q: "Where can we go within Gujarat in the summer vacation?"
+    a: "Saputara, Gujarat's hill station, about 1,000 metres up and cooler than the plains; Gir, where the lion safari is open until 15 June, with Somnath and Diu; and the Statue of Unity, about 90 km from Vadodara and closed on Mondays."
   - q: "When should we book summer holidays for May 2027?"
     a: "As early as you can, ideally before board exams begin in late February. May and June are the busiest weeks for family hotels and flights."
   - q: "Which summer trips need no passport?"
@@ -18,7 +22,7 @@ faqs:
     a: "Singapore: Universal Studios, the Night Safari, Gardens by the Bay and the Singapore Oceanarium, a non-stop flight from Ahmedabad, and easy days for every age."
 ---
 
-Gujarat's school summer holidays start in **early May 2027**, and the best family hotels for May and June go first. Here are six trips that are at their best then.
+Gujarat's school summer vacation 2027 runs from **3 May to 6 June 2027**, 35 days, according to news reports of the Gujarat board's 2026-27 school calendar; check your own school's dates. The best family hotels for May and June go first. Here are six trips that are at their best then, and three closer to home, within Gujarat.
 
 ## 1. Singapore, for children of every age
 
@@ -43,6 +47,14 @@ Switzerland, Paris and Italy in summer. You can apply for a **Schengen visa up t
 ## 6. Vietnam, now non-stop from Ahmedabad
 
 Central Vietnam, around Da Nang and Hoi An, is at its best from about **February to August**, and Vietnam Airlines flies non-stop from Ahmedabad to Hanoi. Indians need an e-visa. [Vietnam plan](/destinations/vietnam)
+
+## Summer trips within Gujarat
+
+May is the hottest month on the plains: the India Meteorological Department's figures for Ahmedabad give an average daily maximum of about 42°C. If you would rather stay in Gujarat, these three work well in the summer vacation.
+
+- **Saputara**, Gujarat's hill station in the Dang district, about 1,000 metres up and about 309 km from Vadodara (Gujarat Tourism). It stays cooler than the plains, with Saputara Lake, Sunset Point and walks on Governor's Hill.
+- **Gir, with Somnath and Diu.** The Gir lion safari is open until **15 June**, and closed from 16 June to 15 October. Summer safaris run early in the morning and late in the afternoon. Book only on the forest department's own site, girlion.gujarat.gov.in, or let us do it with you. Somnath's aarti is at 7 am, 12 noon and 7 pm.
+- **The Statue of Unity**, about 90 km from Vadodara, for a short break. It is **closed on Mondays**, and tickets are sold on the official site, soutickets.in.
 
 ## Book before the exams
 

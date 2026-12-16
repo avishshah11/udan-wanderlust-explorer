@@ -24,6 +24,8 @@ itinerary:
     plan: Home, or two extra nights in Bangkok for the Grand Palace and Wat Pho.
 checked: "2026-12-01"
 faqs:
+  - q: "Do you plan Thailand tour packages from Vadodara?"
+    a: "Yes. Udan Tours and Travels in Vadodara, established 1997, plans Thailand tour packages: Phuket, the Phi Phi Islands, Krabi and Bangkok, with hotels, transfers, the speedboat day and flights from Ahmedabad or Mumbai. We price the trip directly with hotels and airlines and send a free written quote first."
   - q: "Do Indians need a visa for Thailand?"
     a: "No. From 15 September 2026, Indian tourists can visit Thailand visa-free for up to 30 days. Fill in the free Thailand Digital Arrival Card online before you land."
   - q: "Is Thailand still 60 days visa-free for Indians?"
@@ -36,7 +38,7 @@ faqs:
     a: "There are non-stop flights from Ahmedabad to Bangkok and from Mumbai to Phuket. We find the best route for your dates."
 ---
 
-Thailand is the easiest international holiday for most of our travellers. Since 15 September 2026, Indian tourists can stay visa-free for up to 30 days; you fill in the free Thailand Digital Arrival Card online in the three days before you land, and we help with it.
+A Thailand tour package from Vadodara is the easiest international holiday for most of our travellers. Since 15 September 2026, Indian tourists can stay visa-free for up to 30 days; you fill in the free Thailand Digital Arrival Card online in the three days before you land, and we help with it.
 
 The Andaman coast (Phuket, Phi Phi and Krabi) is at its best from November to April. Honeymooners usually want a quieter beach and a pool villa; families prefer Phuket for the choice of hotels and day trips.
 
