@@ -6,8 +6,8 @@ image: https://udantravelsbdq.com/images/og-default.jpg
 imageAlt: Udan Tours and Travels
 destinations: []
 faqs:
-  - q: "Is a travel agent cheaper than MakeMyTrip or Booking.com?"
-    a: "Often, especially for holiday packages with several hotels, transfers and sightseeing. Booking sites show public prices; Udan deals directly with hotels, airlines and suppliers at agent rates those sites do not show. Compare the same dates, hotel, room, meals and transfers."
+  - q: "Is a travel agent cheaper than online travel websites?"
+    a: "Often, especially for holiday packages with several hotels, transfers and sightseeing. Online travel websites show public prices; Udan deals directly with hotels, airlines and suppliers at agent rates those websites do not show. When you compare prices, compare the same trip: the same dates, hotel, room type, meals and transfers."
   - q: "How does Udan get lower prices?"
     a: "By buying direct, with no reseller in between, from hotels and suppliers we have worked with since 1997, and by pricing the whole trip together instead of item by item."
   - q: "What if I find the same trip cheaper online?"
