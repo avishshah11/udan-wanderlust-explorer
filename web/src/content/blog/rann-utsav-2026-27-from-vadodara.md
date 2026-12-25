@@ -1,8 +1,9 @@
 ---
-title: "Rann Utsav 2026-27: dates, White Rann permit, full moon nights and a plan from Vadodara"
-description: "Rann Utsav 2026-27 runs from 1 November 2026 to 7 March 2027. The official booking site, the online White Rann permit, the full moon dates and a short Kutch plan from Vadodara."
+title: "Rann permit Gujarat and Rann Utsav 2026-27: rannpermit.gujarat.gov.in, dates, full moon nights"
+description: "How to get the White Rann permit online at rannpermit.gujarat.gov.in, Rann Utsav 2026-27 dates (1 November to 7 March), the official booking site, full moon nights and a Kutch plan."
 published: "2026-12-16"
-checked: "2026-12-16"
+updated: "2026-12-25"
+checked: "2026-12-25"
 image: https://udantravelsbdq.com/images/og-default.jpg
 imageAlt: The Udan Tours and Travels logo
 destinations: []
@@ -13,6 +14,8 @@ faqs:
     a: "Gujarat Tourism's Rann Utsav page links to rannutsav.net and its booking site, booking.rannutsav.net. Other websites also call themselves official, so check the address before you pay, or let us book it with you."
   - q: "Do we need a permit for the White Rann?"
     a: "Yes. Indian citizens can get the White Rann permit online at rannpermit.gujarat.gov.in, or at the Bhirandiyara checkpost on the way to Dhordo."
+  - q: "How do I apply on rannpermit.gujarat.gov.in?"
+    a: "Open rannpermit.gujarat.gov.in, the Gujarat government's own permit site, choose Get your permit, add each traveller, upload the main traveller's ID proof and pay online. The same site lets you check your payment and permit status. Children under five go free."
   - q: "When are the full moon nights at Rann Utsav 2026-27?"
     a: "The nights of 23 December 2026, 22 January 2027 and 20 February 2027. They are the nights most families ask for, so tell us your dates early."
   - q: "How do we reach the Rann of Kutch from Vadodara?"
@@ -31,11 +34,11 @@ Gujarat Tourism lists this season from **1 November 2026 to 7 March 2027**. The 
 - The official site says the Tent City is operated by Lallooji & Sons, appointed by Gujarat Tourism, with Evoke Experiences managing it and taking bookings.
 - Several other websites use the words "Rann Utsav" and "official". Book only through the site Gujarat Tourism links, or let us do it with you. If the Tent City is full for your dates, we plan a hotel in Bhuj and day trips to the Rann instead.
 
-## The White Rann permit
+## Rann permit Gujarat: the White Rann permit online
 
 You need a permit to enter the White Rann.
 
-- **Online:** Indian citizens apply at **rannpermit.gujarat.gov.in**. The main traveller uploads an ID proof.
+- **Online:** Indian citizens apply at **rannpermit.gujarat.gov.in**, the Gujarat government's own permit site. Choose "Get your permit", add each traveller, upload the main traveller's ID proof and pay online. The same site shows your payment and permit status. Children under five go free. Other sites that offer the permit are not the government's, so pay only on this one.
 - **On the way:** permits are also issued at the **Bhirandiyara checkpost**.
 - From November 2026, private vehicles are not allowed on the last stretch, from the Sabras bus stand to the Watch Tower, and the White Rann road is a plastic-free zone.
 

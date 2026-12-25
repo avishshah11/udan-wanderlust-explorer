@@ -1,11 +1,12 @@
 ---
-title: "Long weekends 2027: the Gujarat holiday list, leave days to add, and short trips from Vadodara"
-description: "Every long weekend of 2027 on the Gujarat and central government holiday lists, the leave days that turn them into 4 to 9 days off, and 3-day and 4-day trips from Vadodara."
+title: "Gujarat holiday list 2027 and long weekends: Diwali, Uttarayan, leave days to add and trips from Vadodara"
+description: "The Gujarat government holiday list 2027 as long weekends: Uttarayan on 14 January, Diwali on 29 October, the leave days that make 4 to 9 days off, and short trips from Vadodara."
 published: "2026-12-16"
-checked: "2026-12-16"
+updated: "2026-12-25"
+checked: "2026-12-25"
 image: https://udantravelsbdq.com/images/destinations/rajasthan.jpg
 imageAlt: A palace in Rajasthan
-destinations: ["rajasthan", "goa", "dubai", "thailand"]
+destinations: ["rajasthan", "goa", "statue-of-unity", "dubai", "thailand"]
 faqs:
   - q: "How many long weekends are there in 2027?"
     a: "Counting Saturday and Sunday as days off, four need no leave on both the Gujarat and central government lists: Good Friday (26 to 28 March), Mahavir Jayanti (17 to 19 April), Bakrid (15 to 17 May, depending on the moon) and Diwali (29 to 31 October). One day of leave turns several more holidays into 4 to 6 days off."
@@ -13,6 +14,8 @@ faqs:
     a: "Yes. Gujarat's General Administration Department published the 2027 public holiday list on 4 November 2026. The central government list for 2027 came from the Department of Personnel and Training on 16 July 2026."
   - q: "When is Holi in 2027?"
     a: "Both government lists give the Holi (Dhuleti) holiday on Tuesday, 23 March 2027. Drik Panchang puts Dhuleti in Vadodara on Monday, 22 March, so check your office and school calendar."
+  - q: "When is Diwali vacation 2027 in Gujarat schools?"
+    a: "Not announced yet. Diwali vacation 2027 will be in the Gujarat board's 2027-28 school calendar, which has not been published. Diwali itself is on Friday, 29 October 2027, so the vacation will fall around then."
   - q: "When is Diwali 2027?"
     a: "Friday, 29 October 2027. In Gujarat, Bestu Varas (Gujarati New Year) follows on Saturday, 30 October, and Bhai Bij on Sunday, 31 October, so Diwali is a three-day weekend with no leave."
   - q: "Is Uttarayan 2027 a holiday in Gujarat?"
@@ -50,7 +53,7 @@ Midweek holidays: Eid ul-Fitr (Wednesday 10 March), Cheti Chand (Wednesday 7 Apr
 
 ## 3-day and 4-day trips from Vadodara
 
-- **The Statue of Unity**, about 90 km away, for two easy days. It is closed on Mondays, so on the Mahavir Jayanti weekend go on the Saturday or Sunday.
+- **[The Statue of Unity](/destinations/statue-of-unity)**, about 90 km away, for two easy days. It is closed on Mondays, so on the Mahavir Jayanti weekend go on the Saturday or Sunday.
 - **Rann Utsav**, until 7 March 2027: the Republic Day weekend fits it well. Read our [Rann Utsav 2026-27 guide](/blog/rann-utsav-2026-27-from-vadodara).
 - **Udaipur and Rajasthan** for a four-day break. [Rajasthan plan](/destinations/rajasthan)
 - **Goa** for the beach. [Goa plan](/destinations/goa)
