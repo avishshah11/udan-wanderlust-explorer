@@ -1,15 +1,15 @@
 ---
-title: "Summer vacation 2027 in Gujarat: 6 family trips to book early, and what each needs"
-description: "Gujarat's summer vacation 2027 runs from 3 May to 6 June, news reports say. Six family trips at their best then, from Singapore and Kashmir to Bali and Europe, and three within Gujarat."
+title: "Summer vacation 2027 in Gujarat (3 May to 6 June): 6 family trips to book early, and what each needs"
+description: "Gujarat board school summer vacation 2027 runs from 3 May to 6 June, 35 days. Six family trips at their best then, from Singapore and Kashmir to Bali and Europe, and three within Gujarat."
 published: "2026-12-10"
-updated: "2026-12-16"
+updated: "2026-12-25"
 checked: "2026-12-01"
 image: https://udantravelsbdq.com/images/blog/summer-singapore.jpg
 imageAlt: The Supertree Grove at Gardens by the Bay, Singapore, lit up at night
-destinations: ["singapore", "kashmir", "ladakh", "bali", "vietnam"]
+destinations: ["singapore", "kashmir", "ladakh", "bali", "vietnam", "gir-somnath-diu", "statue-of-unity"]
 faqs:
   - q: "When does summer vacation 2027 start in Gujarat?"
-    a: "Gujarat's school summer vacation usually starts in early May. For 2027, news reports give 3 May to 6 June; check your own school's calendar before you book."
+    a: "On 3 May 2027. The Gujarat Secondary and Higher Secondary Education Board's 2026-27 school calendar, as reported by DeshGujarat, gives the summer vacation from 3 May to 6 June 2027. Private and CBSE schools can differ, so check your own school's calendar."
   - q: "How long is the Gujarat summer vacation in 2027?"
     a: "35 days, from 3 May to 6 June 2027, according to news reports of the Gujarat board's 2026-27 school calendar. Schools can differ, so check yours."
   - q: "Where can we go within Gujarat in the summer vacation?"
@@ -22,7 +22,7 @@ faqs:
     a: "Singapore: Universal Studios, the Night Safari, Gardens by the Bay and the Singapore Oceanarium, a non-stop flight from Ahmedabad, and easy days for every age."
 ---
 
-Gujarat's school summer vacation 2027 runs from **3 May to 6 June 2027**, 35 days, according to news reports of the Gujarat board's 2026-27 school calendar; check your own school's dates. The best family hotels for May and June go first. Here are six trips that are at their best then, and three closer to home, within Gujarat.
+Gujarat's school summer vacation 2027 runs from **3 May to 6 June 2027**, 35 days, according to the Gujarat board's 2026-27 school calendar as reported by DeshGujarat; private and CBSE schools can differ, so check your own school's dates. The best family hotels for May and June go first. Here are six trips that are at their best then, and three closer to home, within Gujarat.
 
 ## 1. Singapore, for children of every age
 
@@ -53,8 +53,8 @@ Central Vietnam, around Da Nang and Hoi An, is at its best from about **February
 May is the hottest month on the plains: the India Meteorological Department's figures for Ahmedabad give an average daily maximum of about 42°C. If you would rather stay in Gujarat, these three work well in the summer vacation.
 
 - **Saputara**, Gujarat's hill station in the Dang district, about 1,000 metres up and about 309 km from Vadodara (Gujarat Tourism). It stays cooler than the plains, with Saputara Lake, Sunset Point and walks on Governor's Hill.
-- **Gir, with Somnath and Diu.** The Gir lion safari is open until **15 June**, and closed from 16 June to 15 October. Summer safaris run early in the morning and late in the afternoon. Book only on the forest department's own site, girlion.gujarat.gov.in, or let us do it with you. Somnath's aarti is at 7 am, 12 noon and 7 pm.
-- **The Statue of Unity**, about 90 km from Vadodara, for a short break. It is **closed on Mondays**, and tickets are sold on the official site, soutickets.in.
+- **[Gir, with Somnath and Diu](/destinations/gir-somnath-diu).** The Gir lion safari is open until **15 June**, and closed from 16 June to 15 October. Summer safaris run early in the morning and late in the afternoon. Book only on the forest department's own site, girlion.gujarat.gov.in, or let us do it with you. Somnath's aarti is at 7 am, 12 noon and 7 pm. Our [Gir lion safari guide](/blog/gir-lion-safari-somnath-diu) has the timings and permit steps.
+- **[The Statue of Unity](/destinations/statue-of-unity)**, about 90 km from Vadodara, for a short break. It is **closed on Mondays**, and tickets are sold on the official site, soutickets.in.
 
 ## Book before the exams
 

@@ -1,15 +1,15 @@
 ---
-title: "Thailand visa-free for Indians: 30 days from 15 September 2026, and what changed"
+title: "Visa-free Thailand for Indians: 30 days from 15 September 2026, till which date, and what changed"
 description: "Indians can visit Thailand visa-free for 30 days for tourism from 15 September 2026, down from 60. The Thailand Digital Arrival Card, extensions and the best season for Phuket and Krabi."
 published: "2026-12-10"
-updated: "2026-12-15"
+updated: "2026-12-25"
 checked: "2026-12-01"
 image: https://udantravelsbdq.com/images/destinations/thailand.jpg
 imageAlt: Long-tail boat below the limestone cliffs of the Phi Phi Islands
 destinations: ["thailand"]
 faqs:
   - q: "Till which date is Thailand visa-free for Indians?"
-    a: "No end date has been published. Since 15 September 2026, Indian passport holders can stay visa-free in Thailand for up to 30 days per visit for tourism. We checked again on 15 December 2026."
+    a: "No end date has been published. Since 15 September 2026, Indian passport holders can stay visa-free in Thailand for up to 30 days per visit for tourism. We checked again on 25 December 2026."
   - q: "Do Indians need a visa for Thailand in 2027?"
     a: "No, for tourist trips of up to 30 days. Thailand's visa exemption for Indian tourists is 30 days from 15 September 2026. You fill in the free Thailand Digital Arrival Card online before you land."
   - q: "Can Indians extend the 30-day stay in Thailand?"
