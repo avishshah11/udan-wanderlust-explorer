@@ -29,8 +29,8 @@ faqs:
     a: "Yes. Leh is about 3,500 metres up, and Ladakh Tourism asks every visitor to rest completely for the first two days, with no alcohol or smoking. Every Udan itinerary starts with two easy days in Leh."
   - q: "Do Indians need a permit for Ladakh?"
     a: "Indian visitors register and pay the area fees online, and places such as Pangong, Nubra and Tso Moriri can need permits. We arrange the registration and permits for your route."
-  - q: "How do we get to Leh from Gujarat?"
-    a: "Fly to Leh's Kushok Bakula Rimpochee Airport. Flights from Ahmedabad connect via Delhi."
+  - q: "How do we get from Vadodara to Ladakh?"
+    a: "Fly from Vadodara or Ahmedabad to Delhi, then on to Leh's Kushok Bakula Rimpochee Airport. Road trips from Manali or Srinagar are possible in summer, but flying in and resting for two days is easier on the body."
   - q: "How high is Pangong Tso?"
     a: "About 4,225 metres, and the lake is about 134 km long."
 ---
