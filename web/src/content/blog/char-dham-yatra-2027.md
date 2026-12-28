@@ -1,8 +1,8 @@
 ---
-title: "Char Dham Yatra 2027: Kedarnath opening date, registration and helicopter booking"
-description: "When the 2027 Char Dham dates will be announced, how the free Uttarakhand registration works, how to book the Kedarnath helicopter safely, and a 10-day yatra plan for families and seniors."
+title: "Kedarnath opening date 2027 (to be announced 6 March), Char Dham registration and helicopter booking"
+description: "Kedarnath's 2027 opening date is traditionally announced on Mahashivratri, 6 March. Can you go in February? Free Char Dham registration, safe helicopter booking, and a 10-day plan for families."
 published: "2026-12-10"
-updated: "2026-12-15"
+updated: "2026-12-28"
 checked: "2026-12-01"
 image: https://udantravelsbdq.com/images/destinations/char-dham.jpg
 imageAlt: Pilgrims at Kedarnath Temple below snow-covered peaks

@@ -1,14 +1,17 @@
 ---
-title: "Magh Mela 2027 with Kashi and Ayodhya: dates, darshan booking and a 6-day plan from Gujarat"
-description: "Magh Mela 2027 at Prayagraj runs from mid-January to 6 March. How to add Kashi Vishwanath and the Ram Mandir, where to book darshan, flights from Ahmedabad and a 6-day plan."
+title: "Magh Mela 2027 dates (15 Jan to 6 Mar), Mauni Amavasya snan, and a Kashi-Ayodhya plan from Gujarat"
+description: "Magh Mela 2027 at Prayagraj: 15 January to 6 March, with Mauni Amavasya on 6 February. The main snan days, Kashi Vishwanath and Ram Mandir darshan booking, and a 6-day plan."
 published: "2026-12-15"
-checked: "2026-12-15"
+updated: "2026-12-28"
+checked: "2026-12-28"
 image: https://udantravelsbdq.com/images/blog/magh-mela-2027-kashi-ayodhya.jpg
 imageAlt: Pilgrims in boats on the Ganga at the Sangam in Prayagraj during the mela
 destinations: ["varanasi-ayodhya", "char-dham"]
 faqs:
   - q: "When is the Magh Mela 2027?"
     a: "The Magh Mela 2027 at Prayagraj runs from mid-January to Mahashivratri on 6 March 2027. Incredible India lists 15 January to 6 March; the mela authority publishes the full bathing schedule closer to the start."
+  - q: "When is Mauni Amavasya 2027?"
+    a: "Mauni Amavasya falls on Saturday, 6 February 2027, by the Hindu calendar. It is usually the biggest and most crowded bathing day of the Magh Mela at Prayagraj."
   - q: "When is Basant Panchami in 2027?"
     a: "Basant Panchami falls on 11 February 2027. It is one of the main bathing days of the Magh Mela at Prayagraj."
   - q: "Where do we book Kashi Vishwanath darshan?"
@@ -29,8 +32,9 @@ It is smaller and calmer than the Kumbh, which makes it a gentler first mela for
 
 ## Magh Mela 2027 dates
 
-Incredible India, the Government of India's tourism site, lists the Magh Mela 2027 from **15 January to 6 March 2027**. Two of the bathing days are already fixed by the calendar:
+Incredible India, the Government of India's tourism site, lists the Magh Mela 2027 from **15 January to 6 March 2027**. Three of the main bathing days are already fixed by the Hindu calendar:
 
+- **Mauni Amavasya: 6 February 2027**, usually the biggest and most crowded bathing day
 - **Basant Panchami: 11 February 2027**
 - **Mahashivratri: 6 March 2027**, the last bathing day
 
